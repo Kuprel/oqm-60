@@ -1,0 +1,217 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=.99in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{DAEFEC}
+\definecolor{soft}{HTML}{EAF0F3}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Uniform average mixing on paths with 4p - 1 vertices},pdfauthor={Brett Kuprel, PhD}}
+\pagestyle{empty}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\oqm}{\href{https://openquantumproblems.com/p/A60}{Open Quantum Problems A60}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\step}[1]{\par\smallskip\lead{#1}\enspace}
+\newcommand{\slab}[1]{\par\vspace{3pt}\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\fontsize{20}{24}\selectfont Uniform average mixing on paths\\[2pt]with \(4p-1\) vertices\par}
+{\sffamily\large Brett Kuprel, PhD\par}
+{\sffamily\color{accent}Partial progress on \oqm\quad$\cdot$\quad 16 December 2026\par}
+
+An excitation starts at a single site of a uniform spin chain. Can we choose a random observation time so that a measurement finds the excitation equally often at every site, even when we do not know where it started?
+
+Let $A$ be the adjacency matrix of the path $P_N$, and let
+$M(t)_{uv}=|(\exp(\ii t A))_{uv}|^2$. A sampling law gives uniform average mixing if its average of $M(t)$ has every entry equal to $1/N$.
+
+\slab{\lead{Theorem.} Let $p\ge 7$ be prime, $N=4p-1$ and $m=2p-1$. There exist distinct positive times $t_1,\ldots,t_k$ and positive weights $w_j$ summing to one. They satisfy $k\le m^2+m+1$ and, for every pair of sites $u,v$,
+\[
+      \sum_{j=1}^k w_j M(t_j)_{uv}=\frac1N .
+\]}
+
+\heading{Three open cases below 100}
+The catalogue [1] lists $P_{67}$ as the smallest unresolved path. The theorem covers three of its open moduli $q=N+1$ below 100.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\lead{Prime $p$}&\lead{Modulus $q$}&\lead{Sites $N$}&\lead{Upper bound on $k$}\\ \hline
+17&68&67&1,123\\
+19&76&75&1,407\\
+23&92&91&2,071
+\end{tabular*}
+\end{center}
+An arithmetic dependence among the eigenvalues constrains which phases can occur together. We respect it by imposing a product constraint on random phases. A mixture of two elementary distributions then gives the required correlations with a strict margin. Convexity turns that margin into an exact finite sampling law. The other moduli in Viren's Conjecture 1.5 [3] remain outside the theorem.
+
+\newpage
+\heading{1\quad Reducing uniformity to cosine averages}
+Index the modes by $1\le r\le N$ and put $q=N+1$. The sine vectors
+$f_r(u)=\sqrt{2/q}\sin(\pi ru/q)$ diagonalize $A$ with eigenvalues
+$\lambda_r=2\cos(\pi r/q)$. Write $E_r=f_r f_r^\top$. The spectral expansion gives
+\[
+ M(t)=\sum_{r,s}\cos((\lambda_r-\lambda_s)t)\, E_r\circ E_s ,
+\]
+where $\circ$ denotes entrywise multiplication. We use the sufficient moment condition of Kang and Viren [2,3]. For $r\ne s$ ask for
+\[
+ \E\cos((\lambda_r-\lambda_s)t)=
+ \begin{cases}
+ -1/N & r\equiv s\pmod 2,\\
+ 0 & r\not\equiv s\pmod 2.
+ \end{cases} \tag{1}
+\]
+
+\step{Why this suffices.}
+Let $R$ reverse the sites and let $J$ have every entry one. Sine orthogonality and reflection give $\sum_r E_r=I$ and $\sum_r(-1)^{r+1}E_r=R$. Also,
+\[
+ \sum_r E_r\circ E_r=\frac1q\bigl(J+\tfrac12(I+R)\bigr).
+\]
+Indeed, expand both squared sines using $2\sin^2 x=1-\cos(2x)$. The sum of $\cos(2\pi r a/q)$ over $1\le r<q$ equals $q\,\mathbf{1}_{q\mid a}-1$. The two extra terms arise at $u=v$ and $u+v=q$. The indicator that two labels have the same parity is $(1+(-1)^{r+s})/2$. Summing $E_r\circ E_s$ with this indicator gives $(I+R)/2$, including the diagonal. Correcting the diagonal moments from $-1/N$ to one gives
+\[
+ \E M(t)=\frac{q}{N}\sum_r E_r\circ E_r-\frac{I+R}{2N}=\frac JN .
+\]
+
+\step{A smaller list.}
+Now $q=4p$. The positive frequencies are $\lambda_1,\ldots,\lambda_m$. Mode $2p$ has eigenvalue zero, and $\lambda_{q-r}=-\lambda_r$ with $q-r$ of the same parity as $r$. We need the cosines at
+\[
+ \lambda_r,\qquad \lambda_r-\lambda_s\ (r<s),\qquad
+ \lambda_r+\lambda_s\ (r\ge s),\qquad 1\le r,s\le m .
+\]
+These $m^2+m$ coordinates include $2\lambda_r$. A single frequency has target $-1/N$ for even $r$ and zero for odd $r$, by comparison with mode $2p$. The sum and difference targets depend only on the parity match in (1).
+
+\newpage
+\heading{2\quad The arithmetic constraint}
+Put $\zeta=\exp(2\pi\ii/(8p))$. Then $\zeta^{4p}=-1$ and
+$\lambda_r=\zeta^r-\zeta^{4p-r}$. For an integer relation
+$\sum_{r=1}^m c_r\lambda_r=0$ form
+\[
+ P(X)=\sum_{r=1}^m c_r(X^r-X^{4p-r}) .
+\]
+It has degree at most $4p-1$ and vanishes at $\zeta$. Its divisibility by the cyclotomic polynomial $\Phi_{8p}$, together with
+$\Phi_{8p}(X)(X^4+1)=X^{4p}+1$, gives
+\[
+ (X^4+1)P(X)=(X^{4p}+1)Q(X),\qquad \deg Q\le 3
+\]
+for nonzero $P$. The zero polynomial gives the trivial relation. The cyclotomic identity follows by factoring $\Phi_8(X^p)$, since $p$ is odd.
+
+Write $d_j=[X^j]P$. Comparing coefficients shows $d_{j+4}=-d_j$ whenever $0\le j<4p-4$. The coefficients hence repeat every eight positions. We have $d_0=0$ and $d_{4p-j}=-d_j$ for $1\le j\le m$. Since $4p\equiv4\bmod 8$, reflection at $j=1,2$ gives $d_3=-d_1$ and $d_2=0$. Thus, with $a=d_1$,
+\[
+\begin{array}{c|rrrrrrrr}
+ r\bmod 8&0&1&2&3&4&5&6&7\\ \hline
+ c_r&0&a&0&-a&0&-a&0&a
+\end{array}
+\]
+Only this necessary form of a relation will be needed.
+
+\heading{Which phases can be approached together?}
+For the $p$ odd labels in increasing order choose a vector $X\in\T^p$ of unit complex numbers with $\prod_j X_j=1$. Use $X_j$ at labels $1,7\bmod 8$ and $\overline{X_j}$ at labels $3,5\bmod 8$. At the $p-1$ even labels use arbitrary unit phases. The resulting vector $z$ satisfies
+\[
+ \prod_{r=1}^m z_r^{c_r}=\Big(\prod_j X_j\Big)^a=1
+ \qquad\text{for every integer relation }c.
+\]
+By the character form of Kronecker's theorem, $z$ lies in the closure of the positive-time orbit $(e^{\ii\lambda_r t})_{r=1}^m$, $t>0$. In particular, we may average over such phase vectors without yet finding the times that generate them.
+
+The distinction between a limit and an actual observation time matters here. Approximating a phase vector alone would give only approximate uniformity. We therefore construct an average that goes strictly past the target in its direction, then use a convexity argument on page 5.
+
+\newpage
+\heading{3\quad Two distributions of phases}
+We construct the odd and even blocks independently. Each starts from $p$ slots numbered $0,\ldots,p-1$. The odd block uses all slots with the conjugations on page 3. The even block reserves slot 0 and uses the other $p-1$ slots. Each block makes its own random choice between the following distributions.
+
+\step{Real signs.}
+Let $n=(p-1)/2$. Choose $K=n$ with probability $3/4$ and $K=n+2$ with probability $1/4$. Permute $K$ minus signs and $p-K$ plus signs uniformly, then multiply every sign by $(-1)^K$. The resulting signs $S_j$ have product one because $p$ is odd. Their sum $L$ equals $(-1)^n$ or $-3(-1)^n$, so $\E L=0$ and $\E L^2=3$. Exchangeability yields, for $i\ne j$,
+\[
+ \E S_i=0,\qquad
+ \E S_i S_j=\frac{\E L^2-p}{p(p-1)}
+   =-c,\qquad c=\frac{p-3}{p(p-1)} .
+\]
+Use $X_j=S_j$ for the odd block. For the even block use $Y_j=S_0S_j$ for $j\ne 0$. This gives $\E Y_j=-c$ while keeping the pair moments equal to $-c$. All squares are one.
+
+\step{One real slot.}
+Take independent fair signs $\epsilon_j$ and set $B_i=\epsilon_i\prod_j\epsilon_j$. Their product is one. Each $B_i$ has mean zero since it is the product of the remaining signs. For $i\ne j$, $B_iB_j=\epsilon_i\epsilon_j$ has mean zero.
+
+Independently choose a uniform slot $H$. Define
+\[
+ V_j=B_j\begin{cases}
+       \ii^{\,p-1} & j=H,\\
+       \ii & j\ne H .
+      \end{cases}
+\]
+The product of the multipliers is $\ii^{2(p-1)}=1$. Use $X_j=V_j$ for the odd block and $Y_j=V_j$ for the even block with $j\ne0$. Conditioning on $H$ shows that all first moments and all distinct-slot pair moments vanish, even if either factor is conjugated. The one real slot gives
+\[
+ \E V_j^2=\frac{1-(p-1)}{p}=\frac{2-p}{p}.
+\]
+The square moment is real, so the odd-label conjugations preserve it too.
+
+\slab{\lead{Why both distributions are needed.} The signs give negative correlations between distinct slots, but their squares are positive. The imaginary phases make the square average negative while contributing zero to the distinct-slot correlations. This lets us match both kinds of target with one mixing weight.}
+
+\newpage
+\heading{4\quad Matching all the moments at once}
+Write $D=2p^2-3p-1$. In each block choose the real-sign distribution with probability $\alpha$ and the one-real-slot distribution with probability $\beta$, where
+\[
+ \alpha=\frac{(p-2)(p-1)}D,\qquad
+ \beta=\frac{p^2-3}D,\qquad
+ \delta=\frac{(p-2)(p-3)}{pD}.
+\]
+Both weights are positive and sum to one. They solve
+\[
+  -\alpha c=\alpha+\beta\frac{2-p}{p}=-\delta .
+\]
+The first expression is the distinct-slot correlation within a block. The second is the square moment. The first moments are zero in the odd block and $-\delta$ in the even block. Independence makes cross-block correlations zero.
+
+Let $F(z)$ list the real parts of $z_r$, $z_r\overline{z_s}$ for $r<s$, and $z_rz_s$ for $r\ge s$. Let $u$ be the reduced target vector on page 2. The preceding calculations give $\E F(z)=N\delta u$. The factor is strictly larger than one. Indeed, with $x=p-7\ge0$,
+\[
+ pD(N\delta-1)=2x^3+24x^2+72x+8>0 .
+\]
+
+For the 67-site path, $p=17$ gives $\alpha=120/263$ and $\beta=143/263$. Each nonzero target $-1/67$ is exceeded in magnitude by the phase average $-105/4471$. The ratio $7035/4471$ is the same for all these coordinates.
+
+\heading{5\quad From limiting phases to actual times}
+Let $G$ be the closure of the phase orbit. It is a compact group, also obtained by restricting to $t>0$. Let $C$ be the convex hull of $F$ on that positive-time orbit. By continuity, $N\delta u\in\overline C$.
+
+The Haar mean of $F$ on $G$ is zero. Each coordinate is the real part of a character with nonzero frequency $\omega$ from page 2. Translation by the orbit element at $\pi/\omega$ negates that coordinate. Moreover $0$ is in the relative interior of $\overline C$. Otherwise a nonconstant supporting linear functional on its affine span, zero at $0$, would be nonnegative on $F(G)$ and strictly positive somewhere. Continuity and full support of Haar measure would force a positive integral.
+
+Thus $u$ lies strictly between a relative interior point and $N\delta u$. It belongs to the relative interior of $\overline C$, which equals that of $C$. Carathéodory's theorem now gives at most $m^2+m+1$ positive times. Removing zero weights and combining any repeated times proves the theorem.
+
+\newpage
+\heading{6\quad What the formal proof checks}
+The \href{https://github.com/Kuprel/oqm-a60}{Lean 4 project} uses Mathlib's \code{SimpleGraph.pathGraph}. Its adjacency matrix $A$ enters \code{A60.walk} through $\exp(\ii tA)$. The function \code{A60.mixingMatrix} takes the squared modulus of each entry. The theorem quantifies over every pair of vertices.
+
+\begingroup
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l@{}}
+\lead{Declaration in \code{A60}} & \lead{Mathematical content}\\ \hline
+\code{relations}, \code{compatible} & Arithmetic constraint and phase compatibility\\
+\code{phase\_cross}, \code{phase\_diag} & Cross moments and repeated-slot moments\\
+\code{stretched}, \code{stretch} & All target coordinates and the strict margin\\
+\code{obtain\_times} & Finite sampling at positive times\\
+\code{expand\_moments} & All ordered pairs of eigenmodes\\
+\code{four\_prime}, \code{path67} & General theorem and its 67-site instance
+\end{tabular*}
+\endgroup
+
+Run \code{lake exe cache get} and \code{./verify.sh} from the project root with Lean and Mathlib v4.33.0. The script builds the proof, checks fourteen axiom reports and runs \code{leanchecker}. The three reported dependencies are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+The proof establishes existence and a support bound. It gives no algorithm for evaluating the times or weights. It leaves the optimal support size and the general classification of paths open.
+
+\heading{Sources and acknowledgments}
+\begingroup\small
+[1]\enspace \href{https://openquantumproblems.com/p/A60}{Open Quantum Problems, A60, \emph{Uniform average mixing of continuous-time quantum walks on paths}}. Problem statement and list of unresolved cases, accessed 16 December 2026.
+
+[2]\enspace Musung Kang, \href{https://arxiv.org/abs/2609.14463}{\emph{Arithmetic of Bohr Frequencies Governs Uniform Mixing in Randomly Timed Quantum Spin Chains}}, arXiv:2609.14463 (2026).
+
+[3]\enspace Shourya Viren, \href{https://arxiv.org/abs/2612.12347v2}{\emph{Uniform Average Mixing on Paths: Computer-Assisted Certificates and Classification up to 63 Vertices}}, arXiv:2612.12347v2 (2026), Conjecture 1.5.
+
+[4]\enspace The Omega Institute, \href{https://github.com/the-omega-institute/trureturing/tree/a5fc22ff90c8941d615252be996839e9e61fcd14/D5/S3/Quantum/Dynamics/PathUniformMixing}{\emph{trureturing}, PathUniformMixing and related modules}. The project adapts its path projectors, torus closure and convex transfer arguments under Apache 2.0. The $4p$ arithmetic and the two phase distributions above supply the new case. File-level credits appear in \code{NOTICE}.
+\endgroup
+\end{document}

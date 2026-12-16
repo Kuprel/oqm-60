@@ -1,0 +1,53 @@
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [3562/3569] Built A60.Path (20s)
+✔ [3563/3569] Built A60.Phases (23s)
+ℹ [3564/3569] Built A60.Orbit (22s)
+info: A60/Orbit.lean:170:0: 'A60.TorusOrbitClosure.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3565/3569] Built A60.Moments (18s)
+✔ [3566/3569] Built A60.Transfer (8.3s)
+✔ [3567/3569] Built A60.Lift (8.0s)
+✔ [3568/3569] Built A60 (7.7s)
+Build completed successfully (3569 jobs).
+def A60.walk : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℂ :=
+fun N t => NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ (SimpleGraph.pathGraph N))
+def A60.mixingMatrix : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℝ :=
+fun N t u v => Complex.normSq (A60.walk N t u v)
+A60.four_prime (p : ℕ) (hp : Nat.Prime p) (h : 7 ≤ p) :
+  ∃ k t w,
+    1 ≤ k ∧
+      k ≤ (2 * p - 1) ^ 2 + (2 * p - 1) + 1 ∧
+        Function.Injective t ∧
+          (∀ (j : Fin k), 0 < t j) ∧
+            (∀ (j : Fin k), 0 < w j) ∧
+              ∑ j, w j = 1 ∧
+                ∀ (u v : Fin (4 * p - 1)), ∑ j, w j * A60.mixingMatrix (4 * p - 1) (t j) u v = 1 / ↑(4 * p - 1)
+A60.path67 :
+  ∃ k t w,
+    1 ≤ k ∧
+      k ≤ 1123 ∧
+        Function.Injective t ∧
+          (∀ (j : Fin k), 0 < t j) ∧
+            (∀ (j : Fin k), 0 < w j) ∧
+              ∑ j, w j = 1 ∧ ∀ (u v : Fin 67), ∑ j, w j * A60.mixingMatrix 67 (t j) u v = 1 / 67
+'A60.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.signed_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.signed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.imag_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.imag_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.stretched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.zero_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.obtain_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.expand_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.uniform_average_mixing_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.four_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.path67' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying A60
+replaying A60.Lift
+replaying A60.Phases
+replaying A60.Moments
+replaying A60.Path
+replaying A60.Transfer
+replaying A60.Orbit
+All fourteen dependency checks and the A60 kernel replay passed.
