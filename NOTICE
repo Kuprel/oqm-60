@@ -1,0 +1,24 @@
+Uniform average mixing on paths and parity collisions
+Brett Kuprel, 2026
+
+A60/Path.lean is adapted from The Omega Institute's trureturing project,
+under the Apache License, Version 2.0, in LICENSE-Apache-2.0. The snapshot
+is https://github.com/the-omega-institute/trureturing/tree/a5fc22ff90c8941d615252be996839e9e61fcd14/D5/S3
+
+The following paths are relative to that snapshot.
+  Quantum/Dynamics/PathUniformMixing/Projectors.lean
+  Quantum/Dynamics/PathUniformMixing/ProjectorMixing.lean
+  Quantum/Dynamics/EnergyEigenstateStationarity.lean
+  QuantumBounds/ReferenceFrame/TopEigenspace.lean
+
+The sine-mode and matrix-exponential proofs were combined with the full
+ordered-pair sufficiency argument. Imports, namespaces, decidability and
+tactics were adjusted for Mathlib 4.33. The paper cites the prior 5p phase
+law that motivated the odd degree-eight seed.
+
+The count in A60/Requests.lean follows the induction in Brett Kuprel's
+FromAxioms.Hydrogen.card_orbitals. The short-vector classification uses
+the parity and integer constraints technique in FromAxioms.LeadingOperators.
+
+The MIT license in LICENSE applies to the remaining original code.
+The article and its typesetting source are separate from the code licenses.

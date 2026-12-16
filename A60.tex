@@ -1,0 +1,491 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.99in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{DAEFEC}
+\definecolor{soft}{HTML}{EAF0F3}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Uniform average mixing on paths and parity collisions},pdfauthor={Brett Kuprel, PhD}}
+\pagestyle{empty}
+\linespread{1.065}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\oqm}{\href{https://openquantumproblems.com/p/A60}{Open Quantum Problems A60}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\step}[1]{\par\smallskip\lead{#1}\enspace}
+\newcommand{\slab}[1]{\par\vspace{3pt}\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{shade}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wt}[1]{\lVert #1\rVert_1}
+\newcommand{\pg}[1]{\newpage\heading{#1}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\sm}{\smallskip}
+\newcommand{\tab}[1]{\renewcommand{\arraystretch}{#1}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Uniform average mixing on paths\\[1pt]and parity collisions\par}
+{\sffamily\large Brett Kuprel, PhD\par}
+{\sffamily\color{accent}16 December 2026\quad$\cdot$\quad\oqm\par}
+
+Let a quantum walk start at any vertex of a path. Can a single distribution of observation times make its final position uniform for \emph{every} starting vertex? We prove that the only obstructions are coincidences between energy gaps of opposite index parity. We give a Lean proof of Viren's Conjecture 1.5 [3]. Related proofs are discussed on page 15.
+
+Write $N=q-1$, let $A$ be the adjacency matrix of the path $P_N$, and put
+\[
+ M(t)_{uv}=\left|(\exp(\ii t A))_{uv}\right|^2,\qquad
+ \theta_r=2\cos(\pi r/q)\quad(1\le r<q).
+\]
+A parity collision means that $\theta_r-\theta_s=\theta_a-\theta_b$ with $s-r$ and $b-a$ of different parity. Write $J$ for the all-ones matrix.
+
+\slab{\lead{Theorem.} For every integer $q\ge 3$ the following are equivalent.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item Some Borel probability law on time has $\E M(t)=J/N$.
+\item There is no parity collision.
+\item All three conditions below are false.
+\[
+ (6\mid q\ \text{and}\ q\ge12),\qquad 15\mid q,\qquad 21\mid q .
+\]
+\end{enumerate}
+Whenever mixing is possible, one may use at most $\lfloor N^2/4\rfloor+1$ distinct strictly positive times, all with positive weights.}
+
+\heading{Idea of the proof}
+Kang [2] determined the required cosines of the gaps and the obstructions. The difficulty is realizing the cosines when the eigenvalues have many integer relations. We weight a finite distribution of times by a square of degree eight. Consequently only relations of weight at most ten can affect the prescribed moments. We classify those relations by slicing arrays of roots of unity along their prime factors.
+
+A nonnegative correction sets all the moments exactly. Independent half-period shifts realize the resulting averages at positive times. We give polynomial bounds for the infinite ranges and an exact rational calculation for the small cases. The companion program \code{check.py} reproduces the arithmetic.
+
+\pg{1\quad What uniformity forces}
+The normalized eigenvectors are $f_r(u)=\sqrt{2/q}\sin(\pi ru/q)$, $1\le u<q$. Put $E_r=f_rf_r^\top$. By the spectral theorem, with $\circ$ denoting entrywise product,
+\[
+ M(t)=\sum_{r,s}\cos((\theta_r-\theta_s)t)\,E_r\circ E_s.
+\]
+We recall the forced moments of Kang [2] and include a proof. For $r\ne s$ one needs precisely
+\[
+ \E\cos((\theta_r-\theta_s)t)=-\frac1N\one_{r\equiv s\pmod2}. \tag{1}
+\]
+Indeed, if $R$ reverses the vertices, $\sum E_r=I$ and $\sum(-1)^{r+1}E_r=R$. Hence the sum of $E_r\circ E_s$ over like parities, including the diagonal, is $(I+R)/2$. Expanding both squared sines and using $\sum_{r=1}^{q-1}\cos(2\pi ra/q)=q\one_{q\mid a}-1$ gives
+\[
+ \sum_r E_r\circ E_r=\frac1q\left(J+\frac{I+R}{2}\right).
+\]
+Substitution of (1) gives $J/N$.
+
+\step{Uniqueness.}
+Put $c_j(u)=\cos(\pi ju/q)$. For $r<s$, the vector $f_r\circ f_s$ is $(c_a-c_b)/q$, with $a=s-r$ and $b=\min(r+s,2q-r-s)$. These labels satisfy $1\le a<b\le q$ and $a\equiv b\bmod 2$. A given pair of labels determines $(r,s)$ up to $(r,s)\mapsto(q-s,q-r)$, which preserves the gap.
+
+The matrices $(c_a-c_b)(c_a-c_b)^\top$ for distinct label pairs are linearly independent. In fact, for $1\le j<q$, $1\le a\le q$, summation of the cosine products gives
+\[
+ \langle c_j,c_a\rangle=\tfrac q2\one_{j=a}-\one_{j\equiv a\pmod 2}.
+\]
+The parity terms cancel on differences. Testing a vanishing linear combination on the left by $c_j^\top$ and on the right by $c_k$ for $j\ne k<q$ first kills every coefficient with $b<q$. Taking $j=k$ then kills every remaining one. Each matrix in the walk occurs with the same gap on all its copies. Comparison with the solution (1) proves necessity, so any parity collision prevents mixing.
+
+\heading{The forbidden moduli}
+For $q=6k$, $k\ge2$, take $a=1$ for even $k$ and $a=2$ for odd $k$. Then
+$\theta_a-\theta_{2k-a}=\theta_{2k+a}-\theta_{3k}$ by cosine addition. The spacings are even and odd. At $q=15$ use $\theta_1-\theta_3=\theta_4-\theta_5$ and at $q=21$ use $\theta_3-\theta_6=\theta_7-\theta_9$. The first follows from $\theta_1=\theta_4+\theta_6$ and $\theta_3-\theta_6=1$, the second from $\theta_3-\theta_6+\theta_9=1$ by the alternating geometric sum. Scale the indices for odd multiples. Even multiples are already covered.
+
+\pg{2\quad The smaller moment problem}
+For the rest of the proof assume condition 3 of the theorem. We work with the phases $z_i=\exp(\ii\lambda_i t)$ of a list of representative eigenvalues. For an integer vector $v$ let $z^v=\prod_i z_i^{v_i}$, write $\wt v=\sum_i|v_i|$ for its weight and $\chi(v)=\sum_i v_i$ for its charge. Let $e_i$ be the coordinate vectors. We seek the moments
+\[
+             \E z^b=-u_b/N\quad(b\in B) . \tag{2}
+\]
+The sets $B$ include both signs. We use finite Fourier sums to construct a common law for all the moments.
+
+\step{Odd $q$.}
+Set $m=(q-1)/2$. Use the $m$ frequencies $\lambda_i=\theta_{2i}$, $1\le i\le m$. Their negatives are exactly the odd modes. Thus the differences of two representatives require the nonzero target, and their sums, including doubles, require zero. Take
+\[
+ B=\{b\in\Z^m:\wt b=2\},\qquad u_b=\one_{\chi(b)=0}.
+\]
+There are $m^2$ cosine coordinates up to sign. For $q=3$ the one double has zero target and the constant weight one suffices by the averaging rule on page 4.
+
+\step{Even $q$.}
+Mode $q/2$ is zero. Choose $\theta_i$ for $1\le i<q/2$. Each negative has the same index parity as its representative. Split the representatives into two groups. Assign $s=1$ to the group of the parity of $q/2$, and $s=0$ to the other. Within a group of size $n$ put
+\[
+ \begin{split}
+ n&=\lfloor q/4\rfloor-s\one_{4\mid q},\qquad N\ge4n-1,\\
+ B&=\{b\in\Z^n:1\le\wt b\le2\},\qquad
+ u_b=\begin{cases}s&\wt b=1,\\1&\wt b=2.\end{cases}
+ \end{split}
+\]
+The singles account for gaps to the zero mode. These data are invariant under permutations and individual sign changes of the frequencies. Integer relations split by parity, since the automorphism sending $\exp(\pi\ii/q)$ to its negative fixes the even modes and negates the odd ones. The constant Fourier coefficients therefore factor across the groups. We multiply their weights on page 4. The $s=0$ singles have mean zero, so both signs of every cross-group gap have mean zero.
+
+Omit empty groups. For $n=1$ use the weight $1-2(s\cos x+\cos 2x)/N$ at $x=\lambda_1 t$. This is positive since $N>2+2s$ in every such case. In particular this covers $q=6$, the only allowed even multiple of three. Counting the cross-group gaps as well gives $d^2+d$ cosines with $d=q/2-1$.
+
+\pg{3\quad A finite averaging rule and a positive correction}
+For a finite Fourier sum in real time write $\ct$ for the coefficient at frequency zero, collecting coincident frequencies first. Thus for $L=\{r\in\Z^n:r\cdot\lambda=0\}$, with $n=m$ for odd $q$, we have $\ct(z^v)=\one_{v\in L}$.
+
+\step{Exact averaging.}
+For any finite list of such sums, let $\Omega$ be the set of distinct absolute values of all their nonzero frequencies. Take independent fair bits $B_\omega$ and the positive time
+\[
+                     T=1+\sum_{\omega\in\Omega} B_\omega\pi/\omega .
+\]
+For each nonzero frequency $\alpha$ on the list, conditioning on every bit except $B_{|\alpha|}$ leaves two opposite values of $\exp(\ii\alpha T)$. Therefore the expectation of every listed sum is exactly its constant coefficient.
+
+\step{Correction lemma.}
+Suppose $B$ consists of distinct nonzero classes modulo $L$. Take a nonnegative Laurent polynomial $F(z)=\sum_v f_v z^v$ with $f_{-v}=f_v\in\R$. For $D>0$ set
+\[
+ M=\sum_{r\in L}f_r,\quad H_b=\sum_{r\in L}f_{b-r},\quad
+ e_b=H_b+D u_b,\quad C=\sum_{b\in B}|e_b|.
+\]
+Here $M=\ct F$ and $H_b=\ct(z^{-b}F)$. Suppose that
+\[
+                         M+C<ND. \tag{3}
+\]
+Define the normalized weight
+\[
+ W=\frac{1}{ND}\left(F+\sum_{b\in B} (|e_b|-e_b z^b)+ND-M-C\right).
+\]
+Pairing opposite signs makes the sum nonnegative, so $W>0$. Distinctness modulo $L$ gives $\ct W=1$ and $\ct(z^{-b}W)=(H_b-e_b)/(ND)=-u_b/N$.
+
+\step{Combining the weights.}
+For even $q$, multiply the weights of the two groups, taking an empty product as one. Since relations split, $\ct(P_0P_1)=(\ct P_0)(\ct P_1)$ for any two polynomials on their respective groups. This gives both the internal and the cross-group targets on page 3. Call the resulting weight $W$ again. Apply the averaging rule to $W$ and to $W$ times every required gap character. Reweight each bit string by $W(T)$. The total probability stays one and (1) follows.
+
+These finite averages put the cosine target in a convex hull in dimension $\lfloor N^2/4\rfloor$. Carathéodory's theorem [6] reduces to at most one more than that dimension. Combine repetitions and discard zero weights.
+
+Each group seed $F$ below has weight at most eight. Computing $M$ and $H_b$ uses only relations of weight at most ten. The next four pages bound or list them.
+
+\pg{4\quad How integer relations split into arrays}
+Let $d$ be the product of the distinct odd prime divisors of $q$ and $h=q/d$. Put $\zeta=\exp(2\pi\ii/q)$ for odd $q$ and $\zeta=\exp(\pi\ii/q)$ for even $q$. Define $\eta=\zeta^h$ in the odd case and $\eta=\zeta^{2h}$ in the even case. Thus $\eta$ has order $d$. The totient formula gives
+\[
+ [\Q(\zeta):\Q(\eta)]=h .
+\]
+The powers $1,\zeta,\ldots,\zeta^{h-1}$ are a basis. A relation among the $\zeta^i+\zeta^{-i}$ therefore splits by residues modulo $h$. Since one frequency involves both $i$ and $-i$, we group opposite residues together.
+
+\step{Ordinary blocks.}
+For a pair $j,-j$ distinct modulo $h$, use exponents $j+hu$ for odd $q$ and $j+2hu$ for even $q$, $u\in\Z/d\Z$. These run through the chosen residue modulo $q$ since $d$ is odd. In the even case adding $q$ just changes the sign of a frequency. The vanishing condition on the coefficients $a_u$ is exactly
+\[
+                      \sum_{u\in\Z/d\Z} a_u\eta^u=0 . \tag{4}
+\]
+The other residue gives the conjugate equation. The weight of the block is the ordinary sum of absolute values.
+
+\step{Folded blocks.}
+At $j=0$ exclude the origin. Take one frequency from each pair $u,-u$ and extend its coefficient by $a_{-u}=a_u$, $a_0=0$. This gives (4) for a symmetric array, denoted $S$. For even $q$ there is also the residue $h/2$. Take exponents $q/2+2hu$. Their frequencies are $\ii(\eta^u-\eta^{-u})$, giving a skew array $K$ with $a_{-u}=-a_u$, $a_0=0$. Here the omitted origin is the zero mode. The weight in either folded block is half the full array weight. Each even-case block lies entirely within one parity group.
+
+\step{Slicing.}
+By the Chinese remainder theorem, (4) is evaluation on a product of cyclic grids of prime orders, with one primitive root in each coordinate. Slice at a prime $\ell$. The $\ell$ evaluations on the remaining grid must all be equal, and this suffices. Indeed the primitive $\ell$th root has degree $\ell-1$ over the field generated by the other roots, with minimal polynomial $1+X+\cdots+X^{\ell-1}$.
+
+If that common evaluation is zero, split into independent smaller blocks. For a folded block, the central slice is folded of the same type and the $(\ell-1)/2$ pairs of outer slices are ordinary blocks, since each pair is determined by one slice. This decomposition preserves total weight. In particular every ordinary block of weight at most ten splits at every prime $\ell\ge11$ by the existence of an empty slice.
+
+\pg{5\quad The grids with small primes at least five}
+Assume $3\nmid q$ for now. Slice off primes $\ell\ge11$ in decreasing order whenever their common evaluation is zero. We first describe what remains when all such evaluations vanish. The only small primes available are 5 and 7.
+
+\step{Ordinary blocks.}
+With one prime $p$, the kernel consists of multiples of the full line of $p$ ones. On a $5\times7$ grid, slice into seven rows of length five. If the common value is zero the rows are independent multiples of five-ones. Otherwise one row is a singleton of weight one, since the total weight is at most ten. Every row equals that singleton plus a constant integer. Up to overall sign, the singleton is $+1$. Only the constant $-1$ is affordable on a modified row, raising its weight from one to four. Thus we get a seven-line, or a seven-line minus a crossing five-line, the latter of weight ten. There are $2\cdot35$ signed crossings per grid.
+
+\step{Folded blocks.}
+A single prime gives zero since the origin is forbidden. On a $5\times7$ grid the row description gives $a_{xy}=A_x+B_y$ with $A_0=B_0=0$. Both lists inherit symmetry $\epsilon=1$ or skew symmetry $\epsilon=-1$. Using two positive representatives for the first axis and three for the second, the folded entries are
+\[
+ \underbrace{a,b}_{A},\quad \underbrace{c,d',e}_{B},\qquad
+ (x+y,\ x+\epsilon y)\quad(x\in A,\ y\in B).
+ \tag{5}
+\]
+Here $A,B$ are lists, so repetitions are counted. The full weight is at least $7|x|$ for each axis value $x\in A$, by comparing its row with the zero row. Similarly it is at least $5|y|$ for $y\in B$. For the latter bound $|y|=4$ would force all unused columns to vanish, including the opposite column, which has a nonzero axis value. Thus $|x|\le2$, $|y|\le3$. Directly summing absolute values in (5) gives
+\begin{center}
+\tab{1.14}
+\begin{tabular}{c|rrrrr}
+\lead{Weight}&5&7&8&9&10\\\hline
+$S$&8&4&18&12&30\\
+$K$&6&4&0&0&42
+\end{tabular}
+\end{center}
+Every other positive weight through ten has count zero. Below ten every nonzero entry has magnitude one.
+
+\step{Representing one.}
+For a symmetric folded array evaluating to $1$ with origin zero and folded weight at most five, subtract the unit mass at the origin to get a kernel array. In (5) the off-axis pair now becomes $(1+x+y,1+x+y)$. Testing the five axis values from $-5$ through $5$ gives only $A=(-1,-1), B=0$ or $A=0, B=(-1,-1,-1)$. These are the negatives of the nonzero points of one axis, of cost two or three. With only one prime this follows directly from the line description. With no primes it is impossible.
+
+\pg{6\quad Large primes and the resulting bounds}
+Continue to assume $3\nmid q$. Suppose the first nonsplitting prime in a folded block is $\ell\ge11$. The full weight is at most twenty, so some slice is a singleton of weight one. The opposite slice evaluates to $\epsilon$ times the conjugate of the common value. A signed odd-order root cannot be purely imaginary. Thus the block is symmetric, the root is $1$, and the singleton is at the origin of the remaining grid. Reverse the overall sign if necessary to make its value $+1$.
+
+Write $l=(\ell-1)/2$. Each outer pair costs at least one, while the central slice represents one without its origin. To justify reduction to the preceding page, subtract a unit at the origin of each slice. An outer slice now has weight at most $11-l$, since the center costs at least one and the other pairs at least $l-1$. The central kernel has full weight at most $2(10-l)+1$. For $\ell=11$ there are no remaining large primes. For $\ell\ge13$ these two bounds are below eleven. Thus all smaller large primes split in these kernels. Outside their central slices, any nonzero component costs at least five.
+
+Consequently the central representation costs at least two, and uses exactly one of the two axes on page 6. Indeed it costs at most $10-l\le5$, leaving no room for a separate ordinary line. The baseline weight is $l+2$ or $l+3$. Changing an outer singleton requires adding a kernel of weight at least five, increasing cost by at least three. Equality needs a five-line through the origin with opposite sign. This is possible only for $\ell=11$ with the five-axis center, on one of five outer pairs. An independent ordinary component is too expensive. Here is the full list, before taking overall signs.
+\begin{center}
+\tab{1.15}
+\begin{tabular}{c|ccc}
+$\ell$&five-axis center&seven-axis center&modified outer slice\\ \hline
+11&7&8&five choices of weight 10\\
+13&8&9&---\\
+17&10&---&---
+\end{tabular}
+\end{center}
+
+\step{Counting all blocks.}
+For $n$ slots in the problem under consideration, bounds on the numbers of signed nonzero relations of each possible weight are
+\[
+ \begin{array}{c|ccccc}
+ k&5&7&8&9&10\\ \hline
+ U_k&2n/5+2&2n/7+2&22&14&U_5^2/2+2n+100 .
+ \end{array} \tag{6}
+\]
+Indeed ordinary lines contribute at most $2/p$ per slot. Each folded $5\times7$ grid has 17 slots and there is at most one of each type, so page 6 gives the stated rounding allowances. Large primes add at most $2,4,2,12$ at weights $7,8,9,10$. For weight ten, doubles and sums from separate five-lines cost at most $2b^2$ possibilities for $b$ sign pairs, including doubles. Crossings cost at most $2n$, and $30+42+12<100$. All weights below ten have only unit nonzero entries.
+
+\pg{7\quad Odd moduli divisible by three}
+Here $q=6t+3$, $m=3t+1$, and neither 5 nor 7 divides $q$. Only charges $0,2,-2$ will be used, since the odd seed has charge zero. When all large primes split, we have $t$ disjoint triples and one free slot. This follows from page 5 by ending with the ordinary three-lines and the single folded three-grid, which has one coordinate and zero kernel. Denote the triple indicators by $T_1,\ldots,T_t$. Of their integer combinations, the only nonzero ones of the required charges and weight at most ten are
+\[
+                      T_a-T_b,\qquad a\ne b .
+\]
+Indeed charge is three times the sum of the multipliers and weight is three times the sum of their absolute values.
+
+\step{An active large prime.}
+As on page 7, a nonzero common value at $\ell\ge11$ in the folded block forces a singleton at the origin, normalized to $+1$. After subtraction of the unit at each slice origin, the same bounds force any smaller large primes to split. In the remaining central three-grid the unique representation of one with origin forbidden has coefficient $-1$ on the free slot. All other components of the residual kernels are multiples of ordinary triples. Thus the relation, up to overall sign, is
+\[
+ -e_{\rm free}+\sum_{a=1}^l e_{i_a}+\sum_{a=1}^t h_a T_a,
+ \qquad l=(\ell-1)/2,\quad h_a\in\Z, \tag{7}
+\]
+where the first $l$ triples each have one fixed distinguished index $i_a$ (the outer slice origin). The labels can be reordered for each $\ell$. The triple partition is the one obtained by setting all large-prime slice evaluations to zero.
+
+The baseline charge is $l-1$ and the baseline weight is $l+1$. A marked triple changes the weight by $|1+h_a|+2|h_a|-1$. An unmarked one costs $3|h_a|$. The charge changes by $3\sum h_a$. For $\ell=11$ one needs $\sum h_a=-2$ with budget four. For $\ell=13$ one needs $-1$ with budget three. For $\ell=17,19$ the budgets one and zero are insufficient, and $\ell\ge23$ exceeds the baseline limit.
+\begin{center}
+\tab{1.14}
+\begin{tabular}{c|ll}
+$\ell$&weight eight&weight ten\\ \hline
+11&two marked $-1$&one marked $-2$, or marked and unmarked $-1$\\
+13&one marked $-1$&one unmarked $-1$
+\end{tabular}
+\end{center}
+There are at most $2(\binom52+6)=32$ signed exceptions at weight eight, all with unit entries on their support. There are at most $12t$ at weight ten, by counting $5+5(t-5)$ for 11 and $t-6$ for 13 when present, then both signs. All exceptions have charge $\pm2$. In particular there is no nonzero relation of even weight at most four. Together with (6) this proves the distinctness and nonvanishing required on page 4 in all cases.
+
+\pg{8\quad Choosing and evaluating the squares}
+Here and below $f(v)$ denotes the coefficient of the \emph{first} square alone, before any additions. Subscripts list the sorted absolute values of the nonzero entries, so $f_{11}$ is the coefficient for two unit entries. For odd $q$ this notation presupposes charge zero, with all other coefficients zero. Put $f_0=f(0)$.
+
+\step{Even $q$, one group.}
+For $n\ge2$ let $S=\sum_i(z_i+z_i^{-1})$ and use the first square
+\[
+        F_0=\left((S+s)^4-14(2n)(S+s)^2+40(2n)^2\right)^2 .
+\]
+Set $D=-f_{11}$ and $A_*=f_2+D$. To make doubles match distinct pairs on the full torus, add
+\[
+ F_1=\frac{A_*}{2g}\left(g-\sum_i(z_i^2+z_i^{-2})\right)^2,\qquad
+ R=\frac{A_*(g^2+2n)}{2g}. \tag{8}
+\]
+Here $g>0$ is specified below and $A_*>0$ will be checked. This adds mass $R$ and subtracts $A_*$ at every double. There are no further contributions from $F_1$ to the requested moments. Its support vectors have weight at most four and at most two nonzero entries. A shift by $b\in B$ has weight at most six and support at most four, whereas every relation of weight five uses five slots and there is none of weight six.
+
+\step{Odd $q$.}
+With $Z=\sum_i z_i$ take
+\[
+                  F_0=\left(|Z|^4-9m|Z|^2+16m^2\right)^2 .
+\]
+This adapts the square and Fourier correction used for $5p$ in [4]. The square is unchanged by simultaneous rotation, giving the charge constraint.
+
+\step{Coefficient rule.}
+In a formal variable $x$ define
+\[
+ I_k(x)=\sum_{j\ge0}\frac{x^{k+2j}}{j!(k+j)!},\qquad
+ B_v(x)=\exp(sx)\prod_{i=1}^n I_{|v_i|}(x).
+\]
+For even $q$ replace each $(S+s)^{2a}$ in the expanded first square by $(2a)![x^{2a}] B_v(x)$, by expanding $\exp(x(S+s))$. For odd $q$ use $n=m$, $s=0$ and replace $|Z|^{2a}$ by $(a!)^2[x^{2a}]B_v(x)$ at charge zero. Here equal numbers of positive and negative powers are forced, giving the two multinomial factors. Only terms through degree eight are needed.
+
+For a fixed pattern of weight $w$, $f(v)$ is polynomial of degree at most $\lfloor(8-w)/2\rfloor$ in the number of slots. In fact each extra occupied zero slot costs at least two powers of $x$. Expand $I_0^{n-|\mathrm{supp}(v)|}$ in powers of $I_0-1$ to obtain the binomial factors.
+
+\pg{9\quad Even moduli with $n\ge38$}
+Use $g=8$. The coefficient rule gives the following values in the two groups.
+\begin{center}
+\small\tab{1.20}
+\begin{tabular}{c|ll}
+ & $s=0$ & $s=1$\\ \hline
+$f_0$ & $15888n^4-1584n^3+1260n^2-2310n$ & $15888n^4-4016n^3+1524n^2-490n+1$\\
+$D$ & $4864n^3+6336n^2-14560n+31920$ & $4864n^3+3168n^2-9520n+15064$\\
+$f_2$ & $-2432n^3-2112n^2+5600n-6384$ & $-2432n^3-528n^2+3080n-2296$\\
+$f_1$ & $0$ & $-4864n^3-2112n^2+7840n-7160$
+\end{tabular}
+\end{center}
+Both $D$ and $A_*$ are positive by expansion at $n=38$. Before the nonzero relations enter, the mass is $f_0+R$ and the total error is $2n|f_1+sD|$.
+
+For a relation with $k$ unit entries on its support define
+\[
+ W_k=\sum_{b\in B\cup\{0\}} |f(r_k-b)|,\qquad r_k=(\underbrace{1,\ldots,1}_{k},0,\ldots,0).
+\]
+This bounds its joint contribution to mass and error by the triangle inequality and sign symmetry. For $k=10$ and arbitrary multiplicities, both units of $b$ must cancel units of $r$. There are at most $\binom{10}{2}$ choices, each costing at most $8!$, so $W_{10}$ still suffices.
+\begin{center}
+\tab{1.13}
+\begin{tabular}{c|ll}
+ & $s=0$ & $s=1$\\\hline
+$W_5$&$31680n^2+191520n-369600$&$175680n^2+346080n-1792560$\\
+$W_7$&$80640n+423360$&$645120n-524160$\\
+$W_8$&$645120n-282240$&$645120n-524160$\\
+$W_9$&$362880$&$1814400$\\
+$W_{10}$&$1814400$&$1814400$
+\end{tabular}
+\end{center}
+For a direct recipe, fix $j=0,1,2$ extra slots. Enumerate $b=0,\pm e_i,\pm2e_i,\pm e_i\pm e_a$ ($i<a$ in the last expression) on $k+j$ slots, requiring use of every extra slot. Multiply by $\binom{n-k}j$. For example, $W_9=36|f_{1^7}|+9|f_{1^8}|$, where $1^a$ means $a$ unit entries.
+
+Using (6) and $N\ge4n-1$, the slack $ND-M-C$ is at least
+\[
+ (4n-1)D-f_0-R-2n|f_1+sD|-\sum_k U_k W_k. \tag{9}
+\]
+The leading coefficient is $3264$ for both flags. Page 12 gives positive coefficients in a shifted binomial basis, including a check that does not require choosing signs for the absolute values.
+
+\pg{10\quad Odd moduli in the infinite ranges}
+The odd square gives
+\[
+ f_0=110m^4-23m^3+10m^2-33m,\qquad
+ f_{11}=-64m^3-74m^2+142m-456.
+\]
+For six unit entries of charge zero, $f_{1^6}=-72m-1728$. At weight eight, the absolute coefficient is at most $(4!)^2=576$ by the multinomial formula. Write $B_6=72m+1728$.
+
+\step{Case $3\nmid q$, $m\ge32$.}
+Take $D=-f_{11}>0$. Only even weights can contribute, so by (6) we need only eight and ten. At weight eight a contributing relation has charge zero or $\pm2$. There are at most 16 choices of $b$ cancelling two units, from $4\cdot4$ for opposite signs or $\binom52$ for like signs. The six residual entries are units. For a single cancellation choose the cancelled unit, a slot and a sign, at most $16m$ possibilities. Include $b=0$ for mass. At weight ten the two cancellations give at most $5\cdot5$ or $\binom62$ choices, counting units even with multiplicity. Thus a lower bound for the slack is
+\[
+ 2mD-f_0-22\big(16B_6+(16m+1)576\big)-U_{10}(m)\,25\cdot576 . \tag{10}
+\]
+
+\step{Case $3\mid q$, $t\ge11$.}
+Set $m=3t+1$. We first sum the signed contributions from triple differences on page 8. Define $R(b)=\sum_{a\ne c} f(b-T_a+T_c)$. Let $R_0=R(0)$ and use $X,Y,Z_*$ for $R(e_i-e_j)$ within a triple, across distinct triples, and between a triple and the free slot, respectively. The coefficient rule gives
+\[
+ \begin{array}{rlrl}
+ R_0&=-216t^3-1584t^2+1800t,& X&=360t^2-3120t+2760,\\
+ Y&=972t^2-4488t+11372,& Z_*&=360t^2-3024t+2664 .
+ \end{array}
+\]
+For example $R_0=t(t-1) f_{1^6}$. To evaluate the rest, sum over ordered distinct triples with $b$ fixed. If $j$ selected triples meet the support of $b$, their placement count has degree at most $2-j$. When both slots of $b$ lie in the same triple at most one cancels since their signs differ. Hence the residual weight is at least $8-2j$ and the coefficient degree is at most $j$. This also proves that three evaluations determine each of $X,Y,Z_*$.
+
+Take $D=-f_{11}-Y>0$. The remaining exceptions have charge $\pm2$. The two-cancellation counts at weights eight and ten are now 10 and 15. A single cancellation at weight eight has at most $5m$ choices since the sign is fixed. A lower bound is
+\[
+ \begin{split}
+ 2mD-f_0-R_0&-6t(|X-Y|+|Z_*-Y|)\\
+             &-32(10B_6+5m\cdot576)-12t\cdot15\cdot576 . \end{split}\tag{11}
+\]
+Indeed there are $6t$ directed differences of each of the two uncorrected types.
+
+\pg{11\quad Certificates for all larger sizes}
+For clarity, the arithmetic proving positivity of (9)--(11) is given here in a form that can be checked with finite differences. Put $x=n-38$, $m-32$ or $t-11$ as indicated. For a polynomial $p$ of degree at most four use
+\[
+ p(x)=\sum_{j=0}^4\Delta^j p(0)\binom{x}{j},\qquad
+ \Delta p(x)=p(x+1)-p(x).
+\]
+All basis elements are nonnegative at every nonnegative integer $x$. If the expression is $P(x)-\sum_a|Q_a(x)|$, a valid lower coefficient at index $j$ is
+\[
+             \Delta^jP(0)-\sum_a|\Delta^j Q_a(0)|. \tag{12}
+\]
+One simply bounds each absolute value by the sum of the absolute values of the corresponding binomial terms.
+
+For (9) put all of $U_k\binom{n-k}{j}$ times each signed coefficient in the recipe on page 10 inside its absolute value. These factors are nonnegative. A term using $j$ extra slots has residual weight at least $k-2+2j$. By the degree bound on page 9, its degree after multiplication is at most $\lfloor(10-k)/2\rfloor+\deg U_k\le4$. The singles term also has degree at most four. The degree bounds for (10) and (11) follow directly from page 11. Thus five consecutive evaluations in each range suffice.
+
+\begin{center}
+\small\tab{1.32}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\lead{Lower coefficients}&$j=0$&$1$&$2$&$3$&$4$\\\hline
+(9), $s=0$&5266160628&691719666&58599336&3089088&78336\\
+(9), $s=1$&710768815&343970133&41319582&2670564&78336\\
+(10)&12348192&2652648&266226&15498&432\\
+(11)&11040578&6804246&2154618&399006&34992
+\end{tabular*}
+\end{center}
+All entries are positive. The same procedure applied to $D$ and, where used, $A_*$ gives positive constants and nonnegative higher coefficients. For example in (11),
+\[
+ D=1728t^3+1422t^2+5082t-10920.
+\]
+The strict slack proves (3) in all four ranges. This argument uses the polynomial degree bounds for arbitrary size. It does not extrapolate from a numerical search.
+
+\heading{Checks on the certificate}
+The function \code{certify} in \code{check.py} recomputes the table from the first squares, the relation bounds and the shift counts. It uses the coefficient rule directly and also checks that the fifth and sixth differences vanish for each input polynomial. The latter two checks are redundant once the degrees have been proved.
+
+\pg{12\quad Finite ranges and the triple correction}
+For odd $q$ we must check $2\le m<32$, and for even $q$ we must check $2\le n<38$. Use the actual $N=q-1$ in (3), and $g=\lfloor\sqrt{2n}+1/2\rfloor$ in (8). We give the enumeration explicitly. As always omit the forbidden moduli. The even groups can only occur for $q\le152$ and the odd ones for $q\le63$.
+
+\step{Lists of relations.}
+Keep weight at most ten and omit zero. In the odd case retain only charges $0,\pm2$. For $35\mid q$ the arrays of pages 5--6 give
+\[
+ \begin{array}{c|ccc}
+ q &\text{odd}&s=0&s=1\\\hline
+ 35&S&&\\
+ 70&&S&K\\
+ 140&&\text{ordinary }5\times7&S\text{ and }K
+ \end{array}
+\]
+For the last entry take all sums on disjoint slots, allowing either component to be zero. In the other cases, if $p=3,5$ or $7$ divides $q$, take $\lfloor n/p\rfloor$ disjoint $p$-lines, using $n=m$ for odd $q$. Allow every integer multiple on each within the weight budget. This count follows by splitting the large primes. Each remaining ordinary block has $p$ slots and the one or two folded blocks together have fewer than $p$ unused slots. With no such prime the list is empty.
+
+There are extra relations for $q=33,39,51,57,55$ and for $q=110,130$ in group $s=0$ only, before discarding by charge. These are the possible active large primes of pages 7--8 in the finite ranges. Here $q=p\ell$ or $2p\ell$. Append both signs of the vectors consisting of $l=(\ell-1)/2$ rows
+\[
+                (1+h_a,h_a,\ldots,h_a)\in\Z^p
+\]
+and $(p-1)/2$ final entries $-1$. Keep total weight at most ten, so $-4\le h_a\le4$ suffices. The final entries are the nonzero axis representatives. The distinguished row slots can be placed first by permutation.
+
+\step{Choice of $D$.}
+Use $D=-f_{11}$ except for odd multiples of three with at least two triples. There use $D=-H_{e_i-e_j}$ for the first slots of the first two triples, evaluated before any further correction. In all cases sum each signed moment before taking its absolute error.
+
+For $q=33$ alone, add to $F_0$ the polynomial
+\[
+                  17072\sum_{a=1}^5\left|\sum_{i\in T_a} z_i\right|^2 ,
+\]
+identifying $T_a$ with its support. Every within-triple difference had error $-17072$. The added mass is $15\cdot17072$ and the 30 directed errors vanish. Distinctness modulo $L$ ensures that no other required moment changes.
+
+\pg{13\quad Reproducing the finite calculation}
+To reproduce the calculation with exact integers and fractions run \code{python3 check.py --all}. No external packages or sampled times are used. Here is equivalent pseudocode for each group. Take $f$ to be zero beyond weight eight and at wrong charges. In this display $L'$ is the finite nonzero list from page 13.
+\[
+ \begin{aligned}
+ M&\gets f_0+\sum_{r\in L'} f(r) + \begin{cases}R& q\text{ even},\\0&q\text{ odd},\end{cases}\\
+ H_b&\gets f(b)+\sum_{r\in L'} f(b-r) -\begin{cases}
+ A_*&q\text{ even and }b=\pm 2e_i,\\0&\text{otherwise}.
+ \end{cases}
+ \end{aligned}
+\]
+Choose $D$ and apply the $q=33$ adjustment on page 13. Finally compute $C=2\sum_{b\in B/\pm}|H_b+D u_b|$. In each row $D,M>0$, and $A_*>0$ when used. Selected results include the minimum of $(ND-M-C)/M$ in each of the three groups, marked with a star.
+\begin{center}
+\small\tab{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rr r r r r r@{}}
+$q$&$s$&$|L'|$&$D$&$M$&$C$&$ND-M-C$\\ \hline
+$27^*$&---&12&142752&3060472&613824&37256\\
+33&---&50&266040&7315264&1083840&114176\\
+35&---&20&333860&9076640&700488&1574112\\
+$20^*$&0&4&725520&10988014&1810800&986066\\
+$50^*$&1&12&8762008&1722450413/5&70577888&71352107/5\\
+70&0&72&25512336&1396330566&180737280&183283338\\
+70&1&52&24665608&1380865487&223660528&97400937
+\end{tabular*}
+\end{center}
+There are 26 odd cases and 48 even groups for each flag. The three positive minima establish (3) throughout these finite ranges.
+
+\heading{Conclusion}
+The constructions on pages 3 and 9--14 give the weights for (2) in every allowed case, with the zero target at $q=3$ handled directly. Page 4 turns them into the finite law at positive times. Thus condition 3 implies condition 1. Page 2 proves that condition 1 implies condition 2 and condition 2 implies condition 3. This proves the theorem. \hfill$\square$
+
+For the particular modulus $q=68$, the result gives at most $1123$ times for $P_{67}$. The same argument applies, for example, to $q=69$ through the triple analysis and to $q=70$ through both folded grids. The half-period formula can produce many more times before reduction. We do not claim the support bound is optimal.
+
+\pg{14\quad Context and sources}
+The problem and the obstruction come from [1--3]. The $5p$ phase law of The Omega Institute [4] motivated the odd square. We replace $15m^2$ by $16m^2$ to control triple differences. Other families appear in [5,10,11]. In particular, $q=68$ is covered by [5].
+
+\heading{Overlapping results}
+Quantum4242 [7] posted a candidate arithmetic classification on 27 November 2026. The December release states the same support bound even on prescribed time grids with a nonzero algebraic step. The Lean project of soorig [8] gives the three-way equivalence for finite laws. A written proof with arithmetic checks appears in [9]. This article gives a separate proof and makes no priority claim.
+
+\heading{Formal verification}
+In \code{A60/Classification.lean}, \code{A60.viren} gives the parity criterion, \code{A60.classification} gives the divisibility criterion and \code{A60.finite\_realization} gives the support bound. The proof uses the path adjacency matrix and allows any Borel probability law on~$\R$.
+
+Lean uses different estimates in some cases and checks its bounds directly. The programs \code{check.py} and \code{crosscheck.py} check the article's arithmetic separately. Run \code{./verify.sh} to build the proof, audit its axioms and replay the project declarations in the Lean kernel.
+
+\heading{References}
+\begingroup\small\setlength{\parskip}{4pt}
+[1]\enspace \href{https://openquantumproblems.com/p/A60}{Open Quantum Problems, A60, \emph{Uniform average mixing of continuous-time quantum walks on paths}}. Problem statement and progress, accessed 16 December 2026. See also \href{https://arxiv.org/abs/2308.16378}{Baptista, Coutinho and Marques, \emph{Unexpected averages of mixing matrices}}.
+
+[2]\enspace Musung Kang, \href{https://arxiv.org/abs/2609.14463}{\emph{Arithmetic of Bohr Frequencies Governs Uniform Mixing in Randomly Timed Quantum Spin Chains}}, arXiv:2609.14463 (2026).
+
+[3]\enspace Shourya Viren, \href{https://arxiv.org/abs/2612.12347v2}{\emph{Uniform Average Mixing on Paths: Computer-Assisted Certificates and Classification up to 63 Vertices}}, arXiv:2612.12347v2 (2026), Conjecture 1.5.
+
+[4]\enspace The Omega Institute, \href{https://github.com/the-omega-institute/trureturing/tree/a5fc22ff90c8941d615252be996839e9e61fcd14/D5/S3/Quantum/Dynamics/PathUniformMixing}{\emph{trureturing}, PathUniformMixing}. See \href{https://github.com/the-omega-institute/trureturing/pull/43092}{pull request 43092}.\\
+The relevant files are \code{FivePrimePhaseLaw.lean} and \code{FivePrimePhaseMoments.lean}.
+
+[5]\enspace Zeel Patel, \href{https://gist.github.com/Kapersky1337/3aba4c2ba1fc4db5b814948f3ef3e1a6}{\emph{Random observation times on paths. A sharp cutoff for eight sites and two infinite families}}, working notes, 13 December 2026.
+
+[6]\enspace R. T. Rockafellar, \emph{Convex Analysis}, Princeton University Press, 1970, Theorem 17.1.
+
+[7]\enspace Quantum4242, \href{https://github.com/Quantum4242/path-uniform-mixing-classification/releases/tag/v0.1.0}{\emph{Arithmetic Classification of Uniform Average Mixing}}, 27 November 2026. See also the \href{https://github.com/Quantum4242/path-uniform-mixing-classification/releases/tag/v1.0.1}{16 December release} and \href{https://github.com/Quantum4242/path-uniform-mixing-classification/blob/publication/publication/supplement.md}{mathematical supplement}.
+
+[8]\enspace soorig, \href{https://github.com/soorig/1D-spin-chain-UAM/blob/5996a844fb207981c9efb83c482afe2c0ba84558/PathUAM/Main.lean}{\emph{1D-spin-chain-UAM}}, \code{PathUAM.main}, 13 December 2026.
+
+[9]\enspace vinnor, \href{https://github.com/vinnor/proof-ledger/tree/94894520c8ed730a7835c3fcbb80156ca3f3e9d1/conjectures/viren-path-mixing-1-5}{\emph{Uniform average mixing on every path without a parity collision}}, 15 December 2026.
+
+[10]\enspace Marlon Kaulich, \href{https://github.com/marlonka/formal-mathematics/tree/main/path-mixing}{\emph{Uniform average mixing on paths at positive integer times}}, 2026.
+
+[11]\enspace Rajath Gadagkar, \href{https://aixiv.online/abs/2612.04399}{\emph{Uniform Average Mixing on Paths $P_{p^k-1}$ for All Odd Prime Powers $p^k$}},\\
+aiXiv:2612.04399, 13 December 2026.
+\endgroup
+\end{document}

@@ -1,0 +1,374 @@
+Folded grid counts and origin representations verified.
+s = None cases 26 smallest slack/M at q = 27 with (relations, D, M, cost, slack) = 12 142752 3060472 613824 37256
+s = 0 cases 48 smallest slack/M at q = 20 with (relations, D, M, cost, slack) = 4 725520 10988014 1810800 986066
+s = 1 cases 48 smallest slack/M at q = 50 with (relations, D, M, cost, slack) = 12 8762008 1722450413/5 70577888 71352107/5
+Even, s=0 Newton lower coefficients 5266160628 691719666 58599336 3089088 78336
+Even, s=1 Newton lower coefficients 710768815 343970133 41319582 2670564 78336
+Odd, 3 does not divide q Newton lower coefficients 12348192 2652648 266226 15498 432
+Odd, 3 divides q Newton lower coefficients 11040578 6804246 2154618 399006 34992
+All finite arithmetic checks passed.
+Direct cyclotomic elimination and signed walks agree on all 122 finite groups.
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [3378/3378] Built A60.Classification (41s)
+Build completed successfully (3378 jobs).
+def A60.pathLabel : {N : ℕ} → Fin N → ℤ :=
+fun {N} u => ↑↑u + 1
+def A60.eigenvalue : {N : ℕ} → Fin N → ℝ :=
+fun {N} r => 2 * Real.cos ((↑↑r + 1) * Real.pi / (↑N + 1))
+def A60.walk : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℂ :=
+fun N t => NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ (SimpleGraph.pathGraph N))
+def A60.mixingMatrix : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℝ :=
+fun N t u v => Complex.normSq (A60.walk N t u v)
+def A60.BorelLaw : ℕ → Prop :=
+fun N => ∃ μ, MeasureTheory.IsProbabilityMeasure μ ∧ ∀ (u v : Fin N), ∫ (t : ℝ), A60.mixingMatrix N t u v ∂μ = 1 / ↑N
+def A60.ParityConsistent : ℕ → Prop :=
+fun N =>
+  ∀ (r s a b : Fin N),
+    A60.eigenvalue r - A60.eigenvalue s = A60.eigenvalue a - A60.eigenvalue b →
+      (A60.pathLabel s - A60.pathLabel r) % 2 = (A60.pathLabel b - A60.pathLabel a) % 2
+def A60.SmallLaw : ℕ → Prop :=
+fun N =>
+  ∃ k,
+    0 < k ∧
+      k ≤ N ^ 2 / 4 + 1 ∧
+        ∃ t w,
+          Function.Injective t ∧
+            (∀ (i : Fin k), 0 < t i) ∧
+              (∀ (i : Fin k), 0 < w i) ∧
+                ∑ i, w i = 1 ∧ ∀ (u v : Fin N), ∑ i, w i * A60.mixingMatrix N (t i) u v = 1 / ↑N
+A60.uniform_average_mixing_iff_parity (q : ℕ) (hq : 3 ≤ q) :
+  (∃ μ,
+      MeasureTheory.IsProbabilityMeasure μ ∧
+        ∀ (u v : Fin (q - 1)), ∫ (t : ℝ), A60.mixingMatrix (q - 1) t u v ∂μ = 1 / ↑(q - 1)) ↔
+    ∀ (r s a b : Fin (q - 1)),
+      A60.eigenvalue r - A60.eigenvalue s = A60.eigenvalue a - A60.eigenvalue b →
+        (A60.pathLabel s - A60.pathLabel r) % 2 = (A60.pathLabel b - A60.pathLabel a) % 2
+A60.classification (q : ℕ) (hq : 3 ≤ q) : A60.BorelLaw (q - 1) ↔ ¬(6 ∣ q ∧ 12 ≤ q) ∧ ¬15 ∣ q ∧ ¬21 ∣ q
+A60.mixing_of_noCollision {N : ℕ} (hn : 2 ≤ N) (hc : A60.NoCollision N) : A60.SmallLaw N
+A60.finite_realization {N : ℕ} (hn : 2 ≤ N) (h : A60.BorelLaw N) : A60.SmallLaw N
+def A60.UniformLaw : ℕ → Prop :=
+fun N =>
+  ∃ k,
+    0 < k ∧
+      ∃ t w,
+        (∀ (i : Fin k), 0 < t i) ∧
+          (∀ (i : Fin k), 0 < w i) ∧ ∑ i, w i = 1 ∧ ∀ (u v : Fin N), ∑ i, w i * A60.mixingMatrix N (t i) u v = 1 / ↑N
+def A60.Checks.Valid : ℕ → Prop :=
+fun N => if h : N % 2 = 1 then A60.Checks.Even N h else A60.Checks.Odd N
+A60.Checks.uniform_of_valid {N : ℕ} (h : A60.Checks.Valid N) : A60.UniformLaw N
+'A60.uniform_average_mixing_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.half_period_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.HasCT.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.uniform_of_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.CosPoly.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.correction_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.odd_q_of_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.even_q_of_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.disjoint_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.relation_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Recipe.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Multiplier.odd_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Multiplier.even_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.RationalChecks.toBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.request_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.testCode_injective' depends on axioms: [propext, Quot.sound]
+'A60.testCode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.residue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.ordinary_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.folded_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Short.active_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Short.exceptional_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Tail.even_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Tail.even_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Tail.odd_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Tail.odd_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Checks.odd_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Checks.even_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Checks.uniform_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.uniform_of_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.prime_row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.grid_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Folded.sym_counts' does not depend on any axioms
+'A60.Folded.skew_counts' does not depend on any axioms
+'A60.Folded.repr_table' does not depend on any axioms
+'A60.Folded.axis_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Folded.represent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Folded.short_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.folded_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.folded_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.ordinary_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.gap_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.same_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.UniformLaw.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.smallLaw_of_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Obstruction.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Obstruction.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Obstruction.twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.NoCollision.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.noCollision_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.Covers.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.Covers.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.step_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.odd_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.even_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.odd_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.FreeFour.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.odd_sparse_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.large_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.odd_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.large_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.coprime_210_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.path142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.Pure.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.shifted_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.sum_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.Pure.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.pure_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.lines_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.labels_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.triples_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.triples_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.path68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.path80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.seven_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.seven_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.path48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.double_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.correction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.Sparse.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.skew_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.band_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.band_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.coprime_105_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.EvenCase.path87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Base.prime_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Base.first_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Base.twice_prime_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Base.through_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Base.no_collision_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Base.coprime_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Fives.path_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Fives.Blocks.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Fives.Blocks.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Fives.Blocks.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Fives.five_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Fives.five_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Fives.path24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.joint_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.Joint.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.correction_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.correction_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.Regular.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.Joint.enough7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.seven_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.seven_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Bands.path97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.of_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.compress_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.light_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.ones_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.twos_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.ordered_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.ordered_twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.heavy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.exact_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.Family.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.reserve0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.reserve1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.five_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.five_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.path19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Pentads.path49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.outside_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.outside_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.outside_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.through_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.path67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.path68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.arithmetic_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.exact_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.restricted_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.outlier_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.extended_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.path50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.stripe_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.decompose_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Grid.Anomaly.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.odd_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Words.positive_anomaly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.triple_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.count_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.zero_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.ten_expense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.signal8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.signal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.triple_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.path38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.adjusted33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.exact33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.signed33' depends on axioms: [propext]
+'A60.Triples.expense33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.valid33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.path32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.all_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.three_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Triples.three_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.key_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.count_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.count_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.balance_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.odd_prime_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.path54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.odd_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.odd_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.OddLines.through_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.ThirtyFive.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.ThirtyFive.entry_count' depends on axioms: [propext]
+'A60.ThirtyFive.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.ThirtyFive.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.ThirtyFive.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.ThirtyFive.path34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.ThirtyFive.through_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.formula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.pay5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.pay7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.pay8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.pay9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.pay_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.combined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Loss.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Seventy.census₀' depends on axioms: [propext]
+'A60.Seventy.census₁' depends on axioms: [propext]
+'A60.Seventy.properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Seventy.signed_total' depends on axioms: [propext, Quot.sound]
+'A60.Seventy.light_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Seventy.budget₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Seventy.budget₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Seventy.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Seventy.path69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Seventy.through_108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.Fits.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.Fits.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.fits35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.ordinary_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.ordinary_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.Cut.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.Cut.weight_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.pinned_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.outer_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.LargeCut.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.LargeCut.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.LargeCut.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.folded_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.tabs' does not depend on any axioms
+'A60.Census.folded35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.folded_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.signed_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.bands_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Census.odd_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.zero_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.first_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.second_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.even_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.even_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.even_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.path109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.path139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.cost_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.odd_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.odd_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.odd_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.Conclusion.path174' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.admissible_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.mixing_of_noCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.MomentTest.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.MomentTest.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.MomentTest.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.MomentTest.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.UniformLaw.borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.SmallLaw.borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.integrated_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.BorelLaw.noCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.BorelLaw.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.BorelLaw.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.borel_iff_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.smallLaw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.borel_iff_noCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.noCollision_iff_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.finite_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.viren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.uniform_average_mixing_iff_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Permitted axioms only for all 259 audited results.
+replaying A60
+replaying A60.TripleLaw
+replaying A60.Pinned
+replaying A60.Heavy
+replaying A60.TripleCounts
+replaying A60.Pentads
+replaying A60.TripleCost
+replaying A60.Even
+replaying A60.Deviation
+replaying A60.Joint
+replaying A60.Arithmetic
+replaying A60.OddLines
+replaying A60.Requests
+replaying A60.ThirtyThree
+replaying A60.FoldedCount
+replaying A60.ThirtyFive
+replaying A60.Table
+replaying A60.Existence
+replaying A60.Lines
+replaying A60.Mean
+replaying A60.Stripes
+replaying A60.Words
+replaying A60.Ordinary
+replaying A60.Classification
+replaying A60.Exceptional
+replaying A60.Loss
+replaying A60.Large
+replaying A60.Certificate
+replaying A60.MomentTest
+replaying A60.Support
+replaying A60.PentadMargin
+replaying A60.Base
+replaying A60.Grid
+replaying A60.Reflection
+replaying A60.Light
+replaying A60.SmallGrid
+replaying A60.Seven
+replaying A60.Path
+replaying A60.Seventy
+replaying A60.EvenBound
+replaying A60.Bands
+replaying A60.Interaction
+replaying A60.Tail
+replaying A60.Short
+replaying A60.SignedGrid
+replaying A60.Sampling
+replaying A60.Triples
+replaying A60.Quadrature
+replaying A60.Profiles
+replaying A60.Census
+replaying A60.Folded
+replaying A60.BorelLaw
+replaying A60.Values
+replaying A60.Fives
+Kernel replay covered all 54 project modules.
+All checks passed for the universal path classification.
