@@ -9,8 +9,64 @@ Odd, 3 divides q Newton lower coefficients 11040578 6804246 2154618 399006 34992
 All finite arithmetic checks passed.
 Direct cyclotomic elimination and signed walks agree on all 122 finite groups.
 Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-✔ [3378/3378] Built A60.Classification (41s)
+✔ [3005/3008] Built A60.Grid (9.8s)
+✔ [3006/3071] Built A60.Tail (2.9s)
+✔ [3184/3235] Built A60.Short (13s)
+✔ [3187/3236] Built A60.Path (4.4s)
+✔ [3188/3236] Built A60.Folded (4.4s)
+✔ [3189/3236] Built A60.Quadrature (3.1s)
+✔ [3190/3254] Built A60.SmallGrid (11s)
+✔ [3332/3378] Built A60.Mean (9.5s)
+✔ [3333/3378] Built A60.Sampling (8.2s)
+✔ [3334/3378] Built A60.Certificate (9.1s)
+✔ [3335/3378] Built A60.Bands (5.0s)
+✔ [3336/3378] Built A60.Arithmetic (3.1s)
+✔ [3337/3378] Built A60.Requests (3.3s)
+✔ [3338/3378] Built A60 (3.0s)
+✔ [3339/3378] Built A60.Support (4.2s)
+✔ [3340/3378] Built A60.Words (8.4s)
+✔ [3341/3378] Built A60.MomentTest (8.6s)
+✔ [3342/3378] Built A60.Profiles (10s)
+✔ [3343/3378] Built A60.BorelLaw (10s)
+✔ [3344/3378] Built A60.Table (14s)
+✔ [3345/3378] Built A60.Values (5.5s)
+✔ [3346/3378] Built A60.Large (3.9s)
+✔ [3347/3378] Built A60.Triples (4.6s)
+✔ [3348/3378] Built A60.Lines (4.1s)
+✔ [3349/3378] Built A60.Even (5.1s)
+✔ [3350/3378] Built A60.Base (4.6s)
+✔ [3351/3378] Built A60.Fives (4.3s)
+✔ [3352/3378] Built A60.Joint (5.2s)
+✔ [3353/3378] Built A60.Seven (5.8s)
+✔ [3354/3378] Built A60.Pentads (6.6s)
+✔ [3355/3378] Built A60.Heavy (3.4s)
+✔ [3356/3378] Built A60.Light (3.5s)
+✔ [3357/3378] Built A60.PentadMargin (5.4s)
+✔ [3358/3378] Built A60.Interaction (3.3s)
+✔ [3359/3378] Built A60.Deviation (3.6s)
+✔ [3360/3378] Built A60.Stripes (2.9s)
+✔ [3361/3378] Built A60.TripleCounts (4.6s)
+✔ [3362/3378] Built A60.TripleCost (2.9s)
+✔ [3363/3378] Built A60.TripleLaw (2.5s)
+✔ [3364/3378] Built A60.ThirtyThree (3.7s)
+✔ [3365/3378] Built A60.OddLines (4.2s)
+✔ [3366/3378] Built A60.ThirtyFive (5.4s)
+✔ [3367/3378] Built A60.Loss (3.3s)
+✔ [3368/3378] Built A60.Seventy (8.0s)
+✔ [3369/3378] Built A60.Census (2.9s)
+✔ [3370/3378] Built A60.Ordinary (2.4s)
+✔ [3371/3378] Built A60.Reflection (3.1s)
+✔ [3372/3378] Built A60.Pinned (2.7s)
+✔ [3373/3378] Built A60.Exceptional (3.8s)
+✔ [3374/3378] Built A60.FoldedCount (6.1s)
+✔ [3375/3378] Built A60.SignedGrid (3.5s)
+✔ [3376/3378] Built A60.EvenBound (5.0s)
+✔ [3377/3378] Built A60.Existence (3.6s)
+✔ [3378/3378] Built A60.Classification (3.0s)
 Build completed successfully (3378 jobs).
+Checking Statement.lean
+'checked_path_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit.lean
 def A60.pathLabel : {N : ℕ} → Fin N → ℤ :=
 fun {N} u => ↑↑u + 1
 def A60.eigenvalue : {N : ℕ} → Fin N → ℝ :=
@@ -315,7 +371,7 @@ A60.Checks.uniform_of_valid {N : ℕ} (h : A60.Checks.Valid N) : A60.UniformLaw 
 'A60.viren' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.uniform_average_mixing_iff_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
-Permitted axioms only for all 259 audited results.
+Permitted axioms only for all 260 audited results.
 replaying A60
 replaying A60.TripleLaw
 replaying A60.Pinned

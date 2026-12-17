@@ -4,7 +4,9 @@ Brett Kuprel
 
 [Paper](output/pdf/A60.pdf) · [TeX source](A60.tex) · [A60 catalogue entry](https://openquantumproblems.com/p/A60) · [Axiom and replay log](output/verification.txt) · [Exact finite results](output/arithmetic.txt) · [Earlier prime family](https://github.com/Kuprel/oqm-a60)
 
-**Status.** Lean 4.33.0 verified the complete equivalence for every integer $q\ge 3$, the divisibility classification and the support bound. On 16 December 2026 the axiom audit passed for 259 results and Lean’s kernel replayed all 54 library modules.
+**Status.** Lean 4.33.0 verified the complete equivalence for every integer $q\ge 3$, the divisibility classification and the support bound. The [17 December 2026 verification run](output/verification.txt) rebuilt and replayed all 54 A60 library modules and checked the axioms of 260 declarations, including `checked_path_statement`.
+
+On 17 December 2026, [Open Quantum Problems](https://github.com/jpbruneton/open_quantum_problems/issues/147#issuecomment-7814381976) marked A60 **Claimed solved** and awarded the **Lean verified** badge to the [formalization at `df9d5d9`](https://github.com/Kuprel/oqm-a60-general/tree/df9d5d993db363c83a0f813be2e1c654da42c686). The [review report](https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/docs/reviews/2026-12-17-literature-update.md#issue-147-a60-four-claimed-solutions-of-virens-conjecture-kuprel-quantum4242-soorig-vinnor) lists four claimed solutions. The reviewers inspected the Lean statements and reran the Python checks. They did not rerun the Lean build.
 
 For a path with $N=q-1$ vertices, can one distribution of observation times make the quantum walk uniform for every starting vertex? For every integer $q\ge 3$, the answer is yes exactly when no two equal spectral gaps have opposite index parity. This is [Viren's Conjecture 1.5](https://arxiv.org/abs/2612.12347v2).
 
@@ -97,7 +99,8 @@ For a shell of principal quantum number $m$, ignoring spin, there are $2i+1$ orb
 - [x] Prove necessity of the cosine moments for arbitrary Borel time laws and convert a finite law to a Borel law.
 - [x] Build the unconditional equivalence and divisibility classification in [Classification](A60/Classification.lean).
 - [x] Audit axiom dependencies, including the parity criterion, divisibility criterion and support bound.
-- [x] Replay all 54 project modules in the Lean kernel.
+- [x] Check the Mathlib formulation in [Statement.lean](Statement.lean) and audit the axioms of `checked_path_statement`.
+- [x] Replay all 54 A60 library modules in the Lean kernel.
 
 ## Relation to the article
 
@@ -123,9 +126,9 @@ lake exe cache get
 ./verify.sh
 ```
 
-The script runs both Python checks, builds the Lean targets, inspects the dependencies in [Audit.lean](Audit.lean) and invokes Lean's `leanchecker` for the project modules. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. The default run checks 259 declarations. Kernel replay checks declarations in their import environments. The audit includes the universal arithmetic assertion, both directions of the classification and the support bound. The script also checks that the replayed module names match the Lean source files. The replay uses Lean’s own kernel in a separate process.
+The script runs both Python checks and builds the A60 library. It then runs `lake env lean Statement.lean` to check the formulation in Mathlib terms. Look for `Checking Statement.lean` in the [log](output/verification.txt) to see the axioms of `checked_path_statement`. The script checks this theorem and the 259 declarations in [Audit.lean](Audit.lean) against the same list of permitted axioms (`propext`, `Classical.choice` and `Quot.sound`). A missing report or an unexpected axiom fails the run.
 
-For a separate check against the formulation written entirely in Mathlib terms, run `lake env lean Statement.lean` after the build. This prints the axioms of `checked_path_statement`. The 54 modules of the library supply the proof. The statement check and `Audit.lean` are separate clients of that library.
+Finally, `lake env leanchecker -v A60` replays the library in a separate process. The script checks that the replay covers exactly the 54 modules in `A60.lean` and `A60/*.lean`. Lean checks `Statement.lean` and `Audit.lean` separately as clients of the library.
 
 To rebuild the article, install Tectonic and uv, then run `uv run render.py`. The PDF is written to `output/pdf/A60.pdf`.
 

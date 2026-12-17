@@ -5,9 +5,13 @@ python3 check.py
 python3 crosscheck.py
 lake env lean --version
 lake build A60.Classification
+echo 'Checking Statement.lean'
+statement=$(lake env lean Statement.lean) || { printf '%s\n' "$statement" >&2; exit 1; }
+printf '%s\n' "$statement"
+echo 'Checking Audit.lean'
 report=$(lake env lean Audit.lean) || { printf '%s\n' "$report" >&2; exit 1; }
 printf '%s\n' "$report"
-printf '%s\n' "$report" | python3 -c '
+printf '%s\n' "$statement" "$report" | python3 -c '
 import re, sys
 from pathlib import Path
 want = re.findall(r"^#print axioms (\S+)", Path("Audit.lean").read_text(), re.M)
@@ -15,6 +19,7 @@ report = sys.stdin.read().splitlines()
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 if not want:
     sys.exit("No audit targets found")
+want.append("checked_path_statement")
 for name in want:
     prefix = repr(name)
     if prefix + " does not depend on any axioms" in report:
