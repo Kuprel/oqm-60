@@ -1,6 +1,8 @@
-import A60
+import A60.Goals
 import Mathlib.Analysis.Convex.Caratheodory
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+open A60.PathWalk
 
 /-! Carathéodory compression of any finite uniform law. -/
 noncomputable section

@@ -1,5 +1,7 @@
 import A60.Lines
 
+open A60.PathWalk
+
 /-! Exact double-step corrections and the unrestricted signed walk on each even band. -/
 
 noncomputable section

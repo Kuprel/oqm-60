@@ -1,5 +1,7 @@
 import A60.Support
 
+open A60.PathWalk
+
 /-! Testing the full path mixing matrix against cosine vectors to isolate each unordered spectral gap. -/
 
 noncomputable section

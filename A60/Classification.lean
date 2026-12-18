@@ -1,6 +1,8 @@
 import A60.Existence
 import A60.BorelLaw
 
+open A60.PathWalk
+
 /-!
 # Uniform average mixing on paths
 

@@ -2,11 +2,13 @@
 
 Brett Kuprel
 
-[Paper](output/pdf/A60.pdf) · [TeX source](A60.tex) · [A60 catalogue entry](https://openquantumproblems.com/p/A60) · [Axiom and replay log](output/verification.txt) · [Exact finite results](output/arithmetic.txt) · [Earlier prime family](https://github.com/Kuprel/oqm-a60)
+This repository contains the general classification and a [second proof for paths with $4p-1$ vertices](four-prime/README.md) for every prime $p\ge 7$. Both proofs use the [same path spectrum and quantum walk](A60/PathWalk.lean). All project-specific Lean modules are included here. With Elan and Python 3.9 or newer installed, run `lake exe cache get` and then `./verify.sh` from the repository root to check both proofs.
 
-**Status.** Lean 4.33.0 verified the complete equivalence for every integer $q\ge 3$, the divisibility classification and the support bound. The [17 December 2026 verification run](output/verification.txt) rebuilt and replayed all 54 A60 library modules and checked the axioms of 260 declarations, including `checked_path_statement`.
+[Paper](output/pdf/A60.pdf) · [TeX source](A60.tex) · [A60 catalogue entry](https://openquantumproblems.com/p/A60) · [Axiom and replay log](output/verification.txt) · [Exact finite results](output/arithmetic.txt) · [Archived prime-family repository](https://github.com/Kuprel/oqm-a60-four-prime)
 
-On 17 December 2026, [Open Quantum Problems](https://github.com/jpbruneton/open_quantum_problems/issues/147#issuecomment-7814381976) marked A60 **Claimed solved** and awarded the **Lean verified** badge to the [formalization at `df9d5d9`](https://github.com/Kuprel/oqm-a60-general/tree/df9d5d993db363c83a0f813be2e1c654da42c686). The [review report](https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/docs/reviews/2026-12-17-literature-update.md#issue-147-a60-four-claimed-solutions-of-virens-conjecture-kuprel-quantum4242-soorig-vinnor) lists four claimed solutions. The reviewers inspected the Lean statements and reran the Python checks. They did not rerun the Lean build.
+**Status.** Lean 4.33.0 verified the complete equivalence for every integer $q\ge 3$, the divisibility classification and the support bound. The [standalone verification run](output/verification.txt) rebuilt and replayed all 61 A60 library modules. It checked the axiom dependencies of every library declaration and recorded individual reports for 273 results, including `checked_path_statement` and `A60.four_prime`.
+
+On 17 December 2026, [Open Quantum Problems](https://github.com/jpbruneton/open_quantum_problems/issues/147#issuecomment-7814381976) marked A60 **Claimed solved** and awarded the **Lean verified** badge to the [formalization at `df9d5d9`](https://github.com/Kuprel/oqm-60/tree/df9d5d993db363c83a0f813be2e1c654da42c686). The [review report](https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/docs/reviews/2026-12-17-literature-update.md#issue-147-a60-four-claimed-solutions-of-virens-conjecture-kuprel-quantum4242-soorig-vinnor) lists four claimed solutions. The reviewers inspected the Lean statements and reran the Python checks. They did not rerun the Lean build. The [updated standalone log](https://github.com/Kuprel/oqm-60/blob/11991b4ce883e5d8d55a98a7541c22ea18ed63f4/output/verification.txt#L67-L68) records the requested check of `Statement.lean`.
 
 For a path with $N=q-1$ vertices, can one distribution of observation times make the quantum walk uniform for every starting vertex? For every integer $q\ge 3$, the answer is yes exactly when no two equal spectral gaps have opposite index parity. This is [Viren's Conjecture 1.5](https://arxiv.org/abs/2612.12347v2).
 
@@ -28,7 +30,7 @@ Import `A60.Classification` to access the [complete statement](A60/Classificatio
 | `A60.viren` | The same equivalence using `BorelLaw` and `ParityConsistent`. |
 | `A60.classification` | Such a measure exists if and only if the three divisibility obstructions are absent. |
 
-[Path](A60/Path.lean) defines the walk as the matrix exponential of $it$ times the adjacency matrix of the path. The mixing matrix takes the squared modulus of each entry. The eigenvalues are $2\cos(\pi r/q)$ for one-based mode labels $1\le r<q$. The parity test uses integer subtraction and includes both orders of each pair and zero gaps.
+[PathWalk](A60/PathWalk.lean) defines the walk as the matrix exponential of $it$ times the adjacency matrix of the path. The mixing matrix takes the squared modulus of each entry. The eigenvalues are $2\cos(\pi r/q)$ for one-based mode labels $1\le r<q$. The parity test uses integer subtraction and includes both orders of each pair and zero gaps.
 
 [MomentTest](A60/MomentTest.lean) recovers the cosine moments from the uniform matrix by testing it against two cosine vectors. [BorelLaw](A60/BorelLaw.lean) integrates the spectral expansion for an arbitrary probability measure and proves necessity. It also converts the finite sampling law into a sum of point masses.
 
@@ -38,7 +40,7 @@ Import `A60.Classification` to access the [complete statement](A60/Classificatio
 
 ## How the proof fits together
 
-[A60.lean](A60.lean) isolates the arithmetic step. Its comments describe the obligation at that stage of the reduction. [Existence](A60/Existence.lean) discharges it with `A60.arithmetic`, a proof of the following proposition.
+[Goals](A60/Goals.lean) states the arithmetic step as a goal at that point in the proof. [Existence](A60/Existence.lean) discharges it with `A60.arithmetic`, a proof of the following proposition.
 
 ```lean
 def ArithmeticGoal : Prop :=
@@ -49,12 +51,12 @@ The theorems `uniform_of_arithmetic` and `smallLaw_of_arithmetic` take a proof o
 
 | Part | Lean files and checked results |
 | --- | --- |
-| Path dynamics | [Path](A60/Path.lean) expands the actual matrix exponential in sine modes and proves that the desired moments imply uniform mixing on every ordered pair. |
-| Finite sampling | [Quadrature](A60/Quadrature.lean), [Mean](A60/Mean.lean) and [Sampling](A60/Sampling.lean) turn constant terms into finite averages at positive times. |
+| Path dynamics | [PathWalk](A60/PathWalk.lean) expands the actual matrix exponential in sine modes and proves that the desired moments imply uniform mixing on every ordered pair. |
+| Finite sampling | [CosineQuadrature](A60/CosineQuadrature.lean) and [Sampling](A60/Sampling.lean) turn constant terms into finite averages at positive times. |
 | Correcting the moments | [Certificate](A60/Certificate.lean) proves the positive correction and the product formula for disjoint frequency groups. [Bands](A60/Bands.lean) proves disjointness for even $q$. |
-| Arithmetic | [Arithmetic](A60/Arithmetic.lean) proves the coefficient shift rules, positivity of the squared weights and conversion to a certificate. [Requests](A60/Requests.lean) verifies the indexing and count of the moment tests. [A60.lean](A60.lean) specifies the actual mode labels, including the five extra triples at $q=33$. |
-| Short relations | [Grid](A60/Grid.lean) proves prime slicing and splitting over repeated prime factors. [Short](A60/Short.lean) bounds the exceptional prime and triple shifts. [Folded](A60/Folded.lean) computes the finite tables by kernel reduction. [SmallGrid](A60/SmallGrid.lean) relates the 5-by-7 equations to these tables and classifies the ordinary grid. |
-| Inequalities | [Tail](A60/Tail.lean) proves four polynomial inequalities from the paper. The final bounds in [EvenBound](A60/EvenBound.lean) and [Existence](A60/Existence.lean) use direct rational estimates. |
+| Arithmetic | [Arithmetic](A60/Arithmetic.lean) proves the coefficient shift rules, positivity of the squared weights and conversion to a certificate. [Requests](A60/Requests.lean) verifies the indexing and count of the moment tests. [Goals](A60/Goals.lean) specifies the actual mode labels, including the five extra triples at $q=33$. |
+| Short relations | [CyclotomicGrid](A60/CyclotomicGrid.lean) proves prime slicing and splitting over repeated prime factors. [Grid](A60/Grid.lean) applies them to short relations. [Short](A60/Short.lean) bounds the exceptional prime and triple shifts. [Folded](A60/Folded.lean) computes the finite tables by kernel reduction. [SmallGrid](A60/SmallGrid.lean) relates the 5-by-7 equations to these tables and classifies the ordinary grid. |
+| Inequalities | [EvenBound](A60/EvenBound.lean), [TripleLaw](A60/TripleLaw.lean) and [Existence](A60/Existence.lean) prove the final bounds by rational estimates. [Tail](A60/Tail.lean) also proves the four polynomial inequalities in the original manuscript. |
 | Support bound | [Support](A60/Support.lean) indexes gaps up to reversal and interchange. `UniformLaw.compress` preserves the whole time-averaged matrix while reducing the number of times by Carathéodory's theorem. |
 | Obstructions | [Support](A60/Support.lean) constructs opposite-parity equal gaps at multiples of 6 starting at 12, and at multiples of 15 or 21. |
 
@@ -100,11 +102,23 @@ For a shell of principal quantum number $m$, ignoring spin, there are $2i+1$ orb
 - [x] Build the unconditional equivalence and divisibility classification in [Classification](A60/Classification.lean).
 - [x] Audit axiom dependencies, including the parity criterion, divisibility criterion and support bound.
 - [x] Check the Mathlib formulation in [Statement.lean](Statement.lean) and audit the axioms of `checked_path_statement`.
-- [x] Replay all 54 A60 library modules in the Lean kernel.
+- [x] Replay all 61 A60 library modules in the Lean kernel.
 
-## Relation to the article
+## Reading the paper alongside Lean
 
-The paper and Lean prove the same classification and support bound. For necessity, Lean pairs sine modes with two cosine tests, including the endpoint frequency. For existence, Lean treats several small-prime families separately and bounds the other cases with rational inequalities. For example, the final even-modulus estimates use band sizes starting at 27 or 34, depending on the band. The remaining odd multiples of 35 use a separate calculation at 35 and a bound from 87 representatives onward. The arithmetic programs below check the paper's estimates independently. No Lean theorem takes their outputs as hypotheses.
+The [revised paper](output/pdf/A60.pdf) follows the formal proof. It uses one-based labels, so the label of `i : Fin N` is `i.val + 1`. The [companion paper](four-prime/output/pdf/A60.pdf) gives the separate phase argument proved in [FourPrime](A60/FourPrime.lean).
+
+| Pages | Argument | Lean sources |
+| --- | --- | --- |
+| 1–2 | The classification, the two cosine tests and the forbidden moduli | [Classification](A60/Classification.lean), [MomentTest](A60/MomentTest.lean), [BorelLaw](A60/BorelLaw.lean), [Support](A60/Support.lean) |
+| 3–4 | Reduced moments, half-period shifts, positive weights and support | [Goals](A60/Goals.lean), [CosineQuadrature](A60/CosineQuadrature.lean), [Certificate](A60/Certificate.lean), [Support](A60/Support.lean) |
+| 5–8 | Cyclotomic grids, short relations and triple counts | [Grid](A60/Grid.lean), [FoldedCount](A60/FoldedCount.lean), [Census](A60/Census.lean), [TripleCounts](A60/TripleCounts.lean) |
+| 9–10 | Signed walks, squared weights and costs | [Profiles](A60/Profiles.lean), [Values](A60/Values.lean), [Loss](A60/Loss.lean) |
+| 11–13 | Even moduli, including $q=70$ and isolated lines of length 5 or 7 | [EvenBound](A60/EvenBound.lean), [Seventy](A60/Seventy.lean), [Seven](A60/Seven.lean), [PentadMargin](A60/PentadMargin.lean) |
+| 14 | Odd moduli coprime to 3, including $q=35$ | [OddLines](A60/OddLines.lean), [ThirtyFive](A60/ThirtyFive.lean), [Existence](A60/Existence.lean) |
+| 15–16 | The triple correction, $q=33$ and the final arithmetic proof | [Triples](A60/Triples.lean), [TripleLaw](A60/TripleLaw.lean), [ThirtyThree](A60/ThirtyThree.lean), [Existence](A60/Existence.lean) |
+
+The catalogue links to the [16 December manuscript at `df9d5d9`](https://github.com/Kuprel/oqm-60/blob/df9d5d993db363c83a0f813be2e1c654da42c686/output/pdf/A60.pdf). The comments in [Tail](A60/Tail.lean) refer to equations (9)–(11) in that version. The Python checks below reproduce its finite computations and polynomial bounds. For example, at $q=33$ the direct calculation gives slack 114,176. The revised paper follows Lean in bounding the five repeated pairs separately, which certifies slack of at least $697{,}376-581{,}760-86{,}400=29{,}216$. The Lean proof is independent of the Python output.
 
 ## Reproduction
 
@@ -126,9 +140,9 @@ lake exe cache get
 ./verify.sh
 ```
 
-The script runs both Python checks and builds the A60 library. It then runs `lake env lean Statement.lean` to check the formulation in Mathlib terms. Look for `Checking Statement.lean` in the [log](output/verification.txt) to see the axioms of `checked_path_statement`. The script checks this theorem and the 259 declarations in [Audit.lean](Audit.lean) against the same list of permitted axioms (`propext`, `Classical.choice` and `Quot.sound`). A missing report or an unexpected axiom fails the run.
+The script runs both Python checks and builds the A60 library. It then runs `lake env lean Statement.lean` to check the formulation in Mathlib terms. Look for `Checking Statement.lean` in the [log](output/verification.txt) to see the axioms of `checked_path_statement`. The script checks this theorem and the 272 declarations in [Audit.lean](Audit.lean) against the same list of permitted axioms (`propext`, `Classical.choice` and `Quot.sound`). The audit also checks every library declaration, including private helpers, and rejects new axioms. A missing module, missing report or unexpected axiom fails the run.
 
-Finally, `lake env leanchecker -v A60` replays the library in a separate process. The script checks that the replay covers exactly the 54 modules in `A60.lean` and `A60/*.lean`. Lean checks `Statement.lean` and `Audit.lean` separately as clients of the library.
+Finally, `lake env leanchecker -v A60` replays the library in a separate process. The script checks that the replay covers exactly the 61 modules in `A60.lean` and `A60/*.lean`. Lean checks `Statement.lean` and `Audit.lean` separately as clients of the library.
 
 To rebuild the article, install Tectonic and uv, then run `uv run render.py`. The PDF is written to `output/pdf/A60.pdf`.
 

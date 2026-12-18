@@ -1,4 +1,7 @@
-import A60.Mean
+import A60.PathWalk
+import A60.CosineQuadrature
+
+open A60.PathWalk A60.CosineQuadrature
 
 noncomputable section
 namespace A60

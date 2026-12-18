@@ -1,5 +1,7 @@
 import A60.Bands
 
+open A60.PathWalk A60.CosineQuadrature
+
 /-!
 Exact rational Fourier coefficients for polynomial seeds. A frequency is
 encoded by an integer polynomial evaluated at the primitive (2q)-th root.

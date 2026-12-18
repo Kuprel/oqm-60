@@ -2,6 +2,8 @@ import A60.Certificate
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
+open A60.PathWalk
+
 /-! For even modulus, sending the primitive (2q)-th root to its negative
     separates the two parity classes. We implement this inside Z[X]. -/
 noncomputable section

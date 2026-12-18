@@ -9,79 +9,88 @@ Odd, 3 divides q Newton lower coefficients 11040578 6804246 2154618 399006 34992
 All finite arithmetic checks passed.
 Direct cyclotomic elimination and signed walks agree on all 122 finite groups.
 Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-✔ [3005/3008] Built A60.Grid (9.8s)
-✔ [3006/3071] Built A60.Tail (2.9s)
-✔ [3184/3235] Built A60.Short (13s)
-✔ [3187/3236] Built A60.Path (4.4s)
-✔ [3188/3236] Built A60.Folded (4.4s)
-✔ [3189/3236] Built A60.Quadrature (3.1s)
-✔ [3190/3254] Built A60.SmallGrid (11s)
-✔ [3332/3378] Built A60.Mean (9.5s)
-✔ [3333/3378] Built A60.Sampling (8.2s)
-✔ [3334/3378] Built A60.Certificate (9.1s)
-✔ [3335/3378] Built A60.Bands (5.0s)
-✔ [3336/3378] Built A60.Arithmetic (3.1s)
-✔ [3337/3378] Built A60.Requests (3.3s)
-✔ [3338/3378] Built A60 (3.0s)
-✔ [3339/3378] Built A60.Support (4.2s)
-✔ [3340/3378] Built A60.Words (8.4s)
-✔ [3341/3378] Built A60.MomentTest (8.6s)
-✔ [3342/3378] Built A60.Profiles (10s)
-✔ [3343/3378] Built A60.BorelLaw (10s)
-✔ [3344/3378] Built A60.Table (14s)
-✔ [3345/3378] Built A60.Values (5.5s)
-✔ [3346/3378] Built A60.Large (3.9s)
-✔ [3347/3378] Built A60.Triples (4.6s)
-✔ [3348/3378] Built A60.Lines (4.1s)
-✔ [3349/3378] Built A60.Even (5.1s)
-✔ [3350/3378] Built A60.Base (4.6s)
-✔ [3351/3378] Built A60.Fives (4.3s)
-✔ [3352/3378] Built A60.Joint (5.2s)
-✔ [3353/3378] Built A60.Seven (5.8s)
-✔ [3354/3378] Built A60.Pentads (6.6s)
-✔ [3355/3378] Built A60.Heavy (3.4s)
-✔ [3356/3378] Built A60.Light (3.5s)
-✔ [3357/3378] Built A60.PentadMargin (5.4s)
-✔ [3358/3378] Built A60.Interaction (3.3s)
-✔ [3359/3378] Built A60.Deviation (3.6s)
-✔ [3360/3378] Built A60.Stripes (2.9s)
-✔ [3361/3378] Built A60.TripleCounts (4.6s)
-✔ [3362/3378] Built A60.TripleCost (2.9s)
-✔ [3363/3378] Built A60.TripleLaw (2.5s)
-✔ [3364/3378] Built A60.ThirtyThree (3.7s)
-✔ [3365/3378] Built A60.OddLines (4.2s)
-✔ [3366/3378] Built A60.ThirtyFive (5.4s)
-✔ [3367/3378] Built A60.Loss (3.3s)
-✔ [3368/3378] Built A60.Seventy (8.0s)
-✔ [3369/3378] Built A60.Census (2.9s)
-✔ [3370/3378] Built A60.Ordinary (2.4s)
-✔ [3371/3378] Built A60.Reflection (3.1s)
-✔ [3372/3378] Built A60.Pinned (2.7s)
-✔ [3373/3378] Built A60.Exceptional (3.8s)
-✔ [3374/3378] Built A60.FoldedCount (6.1s)
-✔ [3375/3378] Built A60.SignedGrid (3.5s)
-✔ [3376/3378] Built A60.EvenBound (5.0s)
-✔ [3377/3378] Built A60.Existence (3.6s)
-✔ [3378/3378] Built A60.Classification (3.0s)
-Build completed successfully (3378 jobs).
+✔ [3007/3013] Built A60.CyclotomicGrid (52s)
+✔ [3008/3013] Built A60.Short (63s)
+✔ [3010/3013] Built A60.Tail (56s)
+✔ [3011/3013] Built A60.Grid (45s)
+✔ [3181/3236] Built A60.Folded (10s)
+✔ [3189/3236] Built A60.CosineQuadrature (23s)
+✔ [3190/3240] Built A60.SmallGrid (24s)
+✔ [3351/3405] Built A60.PathWalk (35s)
+✔ [3353/3405] Built A60.Phases (22s)
+✔ [3356/3408] Built A60.Sampling (31s)
+✔ [3358/3412] Built A60.Moments (35s)
+✔ [3361/3421] Built A60.Certificate (101s)
+✔ [3362/3421] Built A60.Lift (97s)
+✔ [3575/3623] Built A60.Bands (89s)
+✔ [3576/3623] Built A60.PhaseOrbits (89s)
+✔ [3577/3623] Built A60.Arithmetic (79s)
+✔ [3578/3623] Built A60.Transfer (77s)
+✔ [3579/3623] Built A60.Requests (75s)
+✔ [3580/3623] Built A60.FourPrime (75s)
+✔ [3581/3623] Built A60.Goals (24s)
+✔ [3582/3623] Built A60.Support (60s)
+✔ [3583/3623] Built A60.Words (66s)
+✔ [3584/3623] Built A60.MomentTest (66s)
+✔ [3585/3623] Built A60.Profiles (52s)
+✔ [3586/3623] Built A60.BorelLaw (51s)
+✔ [3587/3623] Built A60.Table (57s)
+✔ [3588/3623] Built A60.Values (86s)
+✔ [3589/3623] Built A60.Large (53s)
+✔ [3590/3623] Built A60.Triples (40s)
+✔ [3591/3623] Built A60.Lines (45s)
+✔ [3592/3623] Built A60.Even (38s)
+✔ [3593/3623] Built A60.Base (35s)
+✔ [3594/3623] Built A60.Fives (12s)
+✔ [3595/3623] Built A60.Joint (14s)
+✔ [3596/3623] Built A60.Seven (20s)
+✔ [3597/3623] Built A60.Pentads (22s)
+✔ [3598/3623] Built A60.Heavy (16s)
+✔ [3599/3623] Built A60.Light (14s)
+✔ [3600/3623] Built A60.PentadMargin (21s)
+✔ [3601/3623] Built A60.Interaction (19s)
+✔ [3602/3623] Built A60.Deviation (30s)
+✔ [3603/3623] Built A60.Stripes (19s)
+✔ [3604/3623] Built A60.TripleCounts (21s)
+✔ [3605/3623] Built A60.TripleCost (17s)
+✔ [3606/3623] Built A60.TripleLaw (10s)
+✔ [3607/3623] Built A60.ThirtyThree (13s)
+✔ [3608/3623] Built A60.OddLines (17s)
+✔ [3609/3623] Built A60.ThirtyFive (17s)
+✔ [3610/3623] Built A60.Loss (12s)
+✔ [3611/3623] Built A60.Seventy (29s)
+✔ [3612/3623] Built A60.Census (24s)
+✔ [3613/3623] Built A60.Ordinary (18s)
+✔ [3614/3623] Built A60.Reflection (14s)
+✔ [3615/3623] Built A60.Pinned (15s)
+✔ [3616/3623] Built A60.Exceptional (7.8s)
+✔ [3617/3623] Built A60.FoldedCount (43s)
+✔ [3618/3623] Built A60.SignedGrid (40s)
+✔ [3619/3623] Built A60.EvenBound (30s)
+✔ [3620/3623] Built A60.Existence (20s)
+✔ [3621/3623] Built A60.Classification (19s)
+✔ [3622/3623] Built A60 (25s)
+Build completed successfully (3623 jobs).
 Checking Statement.lean
 'checked_path_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Audit.lean
-def A60.pathLabel : {N : ℕ} → Fin N → ℤ :=
+def A60.PathWalk.pathLabel : {N : ℕ} → Fin N → ℤ :=
 fun {N} u => ↑↑u + 1
-def A60.eigenvalue : {N : ℕ} → Fin N → ℝ :=
+def A60.PathWalk.eigenvalue : {N : ℕ} → Fin N → ℝ :=
 fun {N} r => 2 * Real.cos ((↑↑r + 1) * Real.pi / (↑N + 1))
-def A60.walk : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℂ :=
+def A60.PathWalk.walk : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℂ :=
 fun N t => NormedSpace.exp ((↑t * Complex.I) • SimpleGraph.adjMatrix ℂ (SimpleGraph.pathGraph N))
-def A60.mixingMatrix : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℝ :=
-fun N t u v => Complex.normSq (A60.walk N t u v)
+def A60.PathWalk.mixingMatrix : (N : ℕ) → ℝ → Matrix (Fin N) (Fin N) ℝ :=
+fun N t u v => Complex.normSq (A60.PathWalk.walk N t u v)
 def A60.BorelLaw : ℕ → Prop :=
-fun N => ∃ μ, MeasureTheory.IsProbabilityMeasure μ ∧ ∀ (u v : Fin N), ∫ (t : ℝ), A60.mixingMatrix N t u v ∂μ = 1 / ↑N
+fun N =>
+  ∃ μ, MeasureTheory.IsProbabilityMeasure μ ∧ ∀ (u v : Fin N), ∫ (t : ℝ), A60.PathWalk.mixingMatrix N t u v ∂μ = 1 / ↑N
 def A60.ParityConsistent : ℕ → Prop :=
 fun N =>
   ∀ (r s a b : Fin N),
-    A60.eigenvalue r - A60.eigenvalue s = A60.eigenvalue a - A60.eigenvalue b →
-      (A60.pathLabel s - A60.pathLabel r) % 2 = (A60.pathLabel b - A60.pathLabel a) % 2
+    A60.PathWalk.eigenvalue r - A60.PathWalk.eigenvalue s = A60.PathWalk.eigenvalue a - A60.PathWalk.eigenvalue b →
+      (A60.PathWalk.pathLabel s - A60.PathWalk.pathLabel r) % 2 =
+        (A60.PathWalk.pathLabel b - A60.PathWalk.pathLabel a) % 2
 def A60.SmallLaw : ℕ → Prop :=
 fun N =>
   ∃ k,
@@ -91,14 +100,15 @@ fun N =>
           Function.Injective t ∧
             (∀ (i : Fin k), 0 < t i) ∧
               (∀ (i : Fin k), 0 < w i) ∧
-                ∑ i, w i = 1 ∧ ∀ (u v : Fin N), ∑ i, w i * A60.mixingMatrix N (t i) u v = 1 / ↑N
+                ∑ i, w i = 1 ∧ ∀ (u v : Fin N), ∑ i, w i * A60.PathWalk.mixingMatrix N (t i) u v = 1 / ↑N
 A60.uniform_average_mixing_iff_parity (q : ℕ) (hq : 3 ≤ q) :
   (∃ μ,
       MeasureTheory.IsProbabilityMeasure μ ∧
-        ∀ (u v : Fin (q - 1)), ∫ (t : ℝ), A60.mixingMatrix (q - 1) t u v ∂μ = 1 / ↑(q - 1)) ↔
+        ∀ (u v : Fin (q - 1)), ∫ (t : ℝ), A60.PathWalk.mixingMatrix (q - 1) t u v ∂μ = 1 / ↑(q - 1)) ↔
     ∀ (r s a b : Fin (q - 1)),
-      A60.eigenvalue r - A60.eigenvalue s = A60.eigenvalue a - A60.eigenvalue b →
-        (A60.pathLabel s - A60.pathLabel r) % 2 = (A60.pathLabel b - A60.pathLabel a) % 2
+      A60.PathWalk.eigenvalue r - A60.PathWalk.eigenvalue s = A60.PathWalk.eigenvalue a - A60.PathWalk.eigenvalue b →
+        (A60.PathWalk.pathLabel s - A60.PathWalk.pathLabel r) % 2 =
+          (A60.PathWalk.pathLabel b - A60.PathWalk.pathLabel a) % 2
 A60.classification (q : ℕ) (hq : 3 ≤ q) : A60.BorelLaw (q - 1) ↔ ¬(6 ∣ q ∧ 12 ≤ q) ∧ ¬15 ∣ q ∧ ¬21 ∣ q
 A60.mixing_of_noCollision {N : ℕ} (hn : 2 ≤ N) (hc : A60.NoCollision N) : A60.SmallLaw N
 A60.finite_realization {N : ℕ} (hn : 2 ≤ N) (h : A60.BorelLaw N) : A60.SmallLaw N
@@ -108,16 +118,17 @@ fun N =>
     0 < k ∧
       ∃ t w,
         (∀ (i : Fin k), 0 < t i) ∧
-          (∀ (i : Fin k), 0 < w i) ∧ ∑ i, w i = 1 ∧ ∀ (u v : Fin N), ∑ i, w i * A60.mixingMatrix N (t i) u v = 1 / ↑N
+          (∀ (i : Fin k), 0 < w i) ∧
+            ∑ i, w i = 1 ∧ ∀ (u v : Fin N), ∑ i, w i * A60.PathWalk.mixingMatrix N (t i) u v = 1 / ↑N
 def A60.Checks.Valid : ℕ → Prop :=
 fun N => if h : N % 2 = 1 then A60.Checks.Even N h else A60.Checks.Odd N
 A60.Checks.uniform_of_valid {N : ℕ} (h : A60.Checks.Valid N) : A60.UniformLaw N
-'A60.uniform_average_mixing_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A60.half_period_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A60.HasCT.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.PathWalk.uniform_average_mixing_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.CosineQuadrature.half_period_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.CosineQuadrature.HasCT.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.uniform_of_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A60.CosPoly.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A60.correction_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.CosineQuadrature.CosPoly.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.CosineQuadrature.correction_in' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.odd_q_of_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.even_q_of_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.disjoint_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -130,8 +141,8 @@ A60.Checks.uniform_of_valid {N : ℕ} (h : A60.Checks.Valid N) : A60.UniformLaw 
 'A60.testCode_injective' depends on axioms: [propext, Quot.sound]
 'A60.testCode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A60.Grid.slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A60.Grid.residue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.CyclotomicGrid.slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.CyclotomicGrid.residue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.Grid.ordinary_large' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.Grid.folded_large' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.Short.active_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -371,10 +382,103 @@ A60.Checks.uniform_of_valid {N : ℕ} (h : A60.Checks.Valid N) : A60.UniformLaw 
 'A60.viren' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A60.uniform_average_mixing_iff_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
-Permitted axioms only for all 260 audited results.
+A60.four_prime (p : ℕ) (hp : Nat.Prime p) (h : 7 ≤ p) :
+  ∃ k t w,
+    1 ≤ k ∧
+      k ≤ (2 * p - 1) ^ 2 + (2 * p - 1) + 1 ∧
+        Function.Injective t ∧
+          (∀ (j : Fin k), 0 < t j) ∧
+            (∀ (j : Fin k), 0 < w j) ∧
+              ∑ j, w j = 1 ∧
+                ∀ (u v : Fin (4 * p - 1)), ∑ j, w j * A60.PathWalk.mixingMatrix (4 * p - 1) (t j) u v = 1 / ↑(4 * p - 1)
+A60.FourPrime.path67 :
+  ∃ k t w,
+    1 ≤ k ∧
+      k ≤ 1123 ∧
+        Function.Injective t ∧
+          (∀ (j : Fin k), 0 < t j) ∧
+            (∀ (j : Fin k), 0 < w j) ∧
+              ∑ j, w j = 1 ∧ ∀ (u v : Fin 67), ∑ j, w j * A60.PathWalk.mixingMatrix 67 (t j) u v = 1 / 67
+'A60.FourPrime.path67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.signed_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.signed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.imag_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.imag_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.stretched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.zero_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.obtain_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.FourPrime.expand_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A60.four_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+auditing A60.Tail
+auditing A60.Short
+auditing A60.CyclotomicGrid
+auditing A60.Grid
+auditing A60.PathWalk
+auditing A60.CosineQuadrature
+auditing A60.Sampling
+auditing A60.Certificate
+auditing A60.Bands
+auditing A60.Arithmetic
+auditing A60.Requests
+auditing A60.Goals
+auditing A60.Support
+auditing A60.Words
+auditing A60.Profiles
+auditing A60.Table
+auditing A60.Values
+auditing A60.Folded
+auditing A60.SmallGrid
+auditing A60.Large
+auditing A60.Triples
+auditing A60.Lines
+auditing A60.Even
+auditing A60.Base
+auditing A60.Fives
+auditing A60.Joint
+auditing A60.Seven
+auditing A60.Pentads
+auditing A60.Heavy
+auditing A60.Light
+auditing A60.PentadMargin
+auditing A60.Interaction
+auditing A60.Deviation
+auditing A60.Stripes
+auditing A60.TripleCounts
+auditing A60.TripleCost
+auditing A60.TripleLaw
+auditing A60.ThirtyThree
+auditing A60.OddLines
+auditing A60.ThirtyFive
+auditing A60.Loss
+auditing A60.Seventy
+auditing A60.Census
+auditing A60.Ordinary
+auditing A60.Reflection
+auditing A60.Pinned
+auditing A60.Exceptional
+auditing A60.FoldedCount
+auditing A60.SignedGrid
+auditing A60.EvenBound
+auditing A60.Existence
+auditing A60.MomentTest
+auditing A60.BorelLaw
+auditing A60.Classification
+auditing A60.Phases
+auditing A60.Moments
+auditing A60.Lift
+auditing A60.PhaseOrbits
+auditing A60.Transfer
+auditing A60.FourPrime
+auditing A60
+Checked 5690 declarations in 61 modules.
+Permitted axioms only for all 273 audited results.
 replaying A60
 replaying A60.TripleLaw
 replaying A60.Pinned
+replaying A60.Lift
 replaying A60.Heavy
 replaying A60.TripleCounts
 replaying A60.Pentads
@@ -384,22 +488,27 @@ replaying A60.Deviation
 replaying A60.Joint
 replaying A60.Arithmetic
 replaying A60.OddLines
+replaying A60.Phases
 replaying A60.Requests
 replaying A60.ThirtyThree
 replaying A60.FoldedCount
+replaying A60.Goals
 replaying A60.ThirtyFive
 replaying A60.Table
 replaying A60.Existence
 replaying A60.Lines
-replaying A60.Mean
 replaying A60.Stripes
 replaying A60.Words
 replaying A60.Ordinary
+replaying A60.Moments
 replaying A60.Classification
 replaying A60.Exceptional
 replaying A60.Loss
 replaying A60.Large
+replaying A60.PathWalk
 replaying A60.Certificate
+replaying A60.CyclotomicGrid
+replaying A60.PhaseOrbits
 replaying A60.MomentTest
 replaying A60.Support
 replaying A60.PentadMargin
@@ -409,7 +518,7 @@ replaying A60.Reflection
 replaying A60.Light
 replaying A60.SmallGrid
 replaying A60.Seven
-replaying A60.Path
+replaying A60.FourPrime
 replaying A60.Seventy
 replaying A60.EvenBound
 replaying A60.Bands
@@ -419,12 +528,13 @@ replaying A60.Short
 replaying A60.SignedGrid
 replaying A60.Sampling
 replaying A60.Triples
-replaying A60.Quadrature
+replaying A60.Transfer
 replaying A60.Profiles
 replaying A60.Census
+replaying A60.CosineQuadrature
 replaying A60.Folded
 replaying A60.BorelLaw
 replaying A60.Values
 replaying A60.Fives
-Kernel replay covered all 54 project modules.
-All checks passed for the universal path classification.
+Kernel replay covered all 61 project modules.
+All checks passed for both path proofs.

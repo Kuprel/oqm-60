@@ -1,10 +1,12 @@
 #!/bin/sh
 set -eu
+cd "$(dirname "$0")"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+unset PYTHONOPTIMIZE
 python3 check.py
 python3 crosscheck.py
 lake env lean --version
-lake build A60.Classification
+lake build A60
 echo 'Checking Statement.lean'
 statement=$(lake env lean Statement.lean) || { printf '%s\n' "$statement" >&2; exit 1; }
 printf '%s\n' "$statement"
@@ -17,8 +19,12 @@ from pathlib import Path
 want = re.findall(r"^#print axioms (\S+)", Path("Audit.lean").read_text(), re.M)
 report = sys.stdin.read().splitlines()
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-if not want:
-    sys.exit("No audit targets found")
+expected = {"A60"} | {"A60." + f.stem for f in Path("A60").glob("*.lean")}
+audited = [s.split()[1] for s in report if s.startswith("auditing ")]
+if set(audited) != expected or len(audited) != len(expected):
+    sys.exit(f"Incomplete audit. Expected {len(expected)} modules, saw {len(audited)}.")
+if not want or len(want) != len(set(want)):
+    sys.exit("Expected a nonempty list of distinct audit targets")
 want.append("checked_path_statement")
 for name in want:
     prefix = repr(name)
@@ -41,4 +47,4 @@ if expected != actual:
     sys.exit(f"Missing replay {sorted(expected - actual)}. Unexpected replay {sorted(actual - expected)}.")
 print(f"Kernel replay covered all {len(expected)} project modules.")
 '
-echo 'All checks passed for the universal path classification.'
+echo 'All checks passed for both path proofs.'

@@ -14,7 +14,7 @@ theorem checked_path_statement (q : ℕ) (hq : 3 ≤ q) :
         ((s.val : ℤ) - r.val) % 2 = ((b.val : ℤ) - a.val) % 2) := by
   have h1 : 1 ≤ q := by omega
   have h := A60.uniform_average_mixing_iff_parity q hq
-  simpa only [A60.mixingMatrix,A60.walk,A60.eigenvalue,A60.pathLabel,
+  simpa only [A60.PathWalk.mixingMatrix,A60.PathWalk.walk,A60.PathWalk.eigenvalue,A60.PathWalk.pathLabel,
     Nat.cast_sub h1,Nat.cast_one,sub_add_cancel,add_sub_add_right_eq_sub] using h
 
 #print axioms checked_path_statement

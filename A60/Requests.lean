@@ -2,7 +2,7 @@ import A60.Arithmetic
 
 /-!
 Representatives for cosine tests. The dependent sum uses the same count as
-the orbital labels of FromAxioms.Hydrogen.card_orbitals. For each index i
+the orbital labels in a hydrogen shell. For each index i
 there are i differences, i+1 sums and, optionally, the single.
 -/
 noncomputable section

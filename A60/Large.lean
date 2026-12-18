@@ -1,6 +1,8 @@
 import A60.Values
 import A60.SmallGrid
 
+open A60.PathWalk
+
 /-! Classification of short integer relations when all prime divisors
     are large. No restriction on the number of factors or multiplicities. -/
 noncomputable section

@@ -1,9 +1,9 @@
-import A60.Classification
+import A60
 
-#print A60.pathLabel
-#print A60.eigenvalue
-#print A60.walk
-#print A60.mixingMatrix
+#print A60.PathWalk.pathLabel
+#print A60.PathWalk.eigenvalue
+#print A60.PathWalk.walk
+#print A60.PathWalk.mixingMatrix
 #print A60.BorelLaw
 #print A60.ParityConsistent
 #print A60.SmallLaw
@@ -16,12 +16,12 @@ import A60.Classification
 #print A60.Checks.Valid
 #check A60.Checks.uniform_of_valid
 
-#print axioms A60.uniform_average_mixing_of_moments
-#print axioms A60.half_period_rule
-#print axioms A60.HasCT.simultaneous
+#print axioms A60.PathWalk.uniform_average_mixing_of_moments
+#print axioms A60.CosineQuadrature.half_period_rule
+#print axioms A60.CosineQuadrature.HasCT.simultaneous
 #print axioms A60.uniform_of_ct
-#print axioms A60.CosPoly.factor
-#print axioms A60.correction_in
+#print axioms A60.CosineQuadrature.CosPoly.factor
+#print axioms A60.CosineQuadrature.correction_in
 #print axioms A60.odd_q_of_representatives
 #print axioms A60.even_q_of_representatives
 #print axioms A60.disjoint_bands
@@ -34,8 +34,8 @@ import A60.Classification
 #print axioms A60.testCode_injective
 #print axioms A60.testCode_iff
 #print axioms A60.full_count
-#print axioms A60.Grid.slice_iff
-#print axioms A60.Grid.residue_iff
+#print axioms A60.CyclotomicGrid.slice_iff
+#print axioms A60.CyclotomicGrid.residue_iff
 #print axioms A60.Grid.ordinary_large
 #print axioms A60.Grid.folded_large
 #print axioms A60.Short.active_ordinary
@@ -275,3 +275,38 @@ import A60.Classification
 #print axioms A60.viren
 #print axioms A60.classification
 #print axioms A60.uniform_average_mixing_iff_parity
+#check A60.four_prime
+#check A60.FourPrime.path67
+#print axioms A60.FourPrime.path67
+#print axioms A60.FourPrime.relations
+#print axioms A60.FourPrime.signed_mean
+#print axioms A60.FourPrime.signed_cross
+#print axioms A60.FourPrime.imag_diag
+#print axioms A60.FourPrime.imag_cross
+#print axioms A60.FourPrime.stretch
+#print axioms A60.FourPrime.compatible
+#print axioms A60.FourPrime.stretched
+#print axioms A60.FourPrime.zero_interior
+#print axioms A60.FourPrime.obtain_times
+#print axioms A60.FourPrime.expand_moments
+#print axioms A60.four_prime
+
+/- Scan all project declarations, including private and generated helpers,
+even if a public theorem does not use them. -/
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mut nMods := 0
+  let mut nDecls := 0
+  for mod in env.header.modules, data in env.header.moduleData do
+    unless (`A60).isPrefixOf mod.module do continue
+    IO.println s!"auditing {mod.module}"
+    nMods := nMods + 1
+    for n in data.constNames, ci in data.constants do
+      nDecls := nDecls + 1
+      if let .axiomInfo _ := ci then throwError "New axiom {n}"
+      for a in ← collectAxioms n do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do
+          throwError "{n} depends on {a}"
+  if nMods == 0 || nDecls == 0 then throwError "Empty audit"
+  IO.println s!"Checked {nDecls} declarations in {nMods} modules."

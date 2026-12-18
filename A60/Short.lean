@@ -1,9 +1,8 @@
 import Mathlib.Tactic
 
 /-!
-The small integer budgets on pages 7 and 8. Following the proof pattern in
-FromAxioms.LeadingOperators, extract parity and charge conditions before
-using integer linear arithmetic.
+The small integer budgets on pages 7 and 8. Extract parity and charge
+conditions before using integer linear arithmetic.
 -/
 namespace A60.Short
 

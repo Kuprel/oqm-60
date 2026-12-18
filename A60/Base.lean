@@ -1,5 +1,7 @@
 import A60.Even
 
+open A60.PathWalk
+
 /-! The paths with empty or one-element bands and the odd prime boundary cases. -/
 
 noncomputable section

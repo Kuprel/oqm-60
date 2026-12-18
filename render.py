@@ -40,8 +40,9 @@ def main():
     sections = [
         "Classification", "Forced moments", "Representative modes", "Exact positive times",
         "Cyclotomic reduction", "Small primes", "Large primes", "The triple relations",
-        "Two polynomial squares", "Even moduli", "Odd moduli", "Polynomial certificates",
-        "Small paths", "Finite verification", "Context and sources",
+        "Two polynomial squares", "Even-band costs", "Interacting primes",
+        "Seven-term lines", "Five-term lines", "Odd moduli", "The triple correction",
+        "The last modulus", "Context and sources",
     ]
     writer = PdfWriter()
     for i, (page, title) in enumerate(zip(pdf.pages, sections, strict=True), 1):

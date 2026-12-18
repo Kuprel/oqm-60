@@ -1,5 +1,7 @@
 import A60.Table
 
+open A60.PathWalk
+
 /-! The seed coefficients used in the estimates, obtained from the walk counts. -/
 namespace A60.Words
 open Table

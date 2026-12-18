@@ -2,6 +2,8 @@ import A60.MomentTest
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.Dirac
 
+open A60.PathWalk
+
 /-! Probability measures on the real time axis, with its Borel sigma algebra. -/
 
 noncomputable section

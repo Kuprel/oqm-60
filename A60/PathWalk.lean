@@ -1,7 +1,7 @@
 /-
 Adapted from The Omega Institute's trureturing project (Apache-2.0).
-Modified for A60 by extracting the relevant lemmas, changing imports and
-namespaces, and porting to Lean 4.33. See NOTICE and LICENSE-Apache-2.0.
+Modified by extracting the relevant lemmas, changing imports and
+namespaces, and porting to Lean 4.33. See ../NOTICE and ../LICENSE-Apache-2.0.
 Sources: Projectors, ProjectorMixing, EnergyEigenstateStationarity, TopEigenspace.
 -/
 import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 open scoped BigOperators Matrix
 
-namespace A60
+namespace A60.PathWalk
 
 noncomputable section
 
@@ -308,13 +308,13 @@ theorem sum_hadamard_sq_projectors (N : ℕ) :
 
 end
 
-end A60
+end A60.PathWalk
 
 open Matrix NormedSpace
 open scoped Classical
 set_option maxHeartbeats 800000
 open scoped BigOperators Matrix
-namespace A60
+namespace A60.PathWalk
 noncomputable section
 section
 open scoped Matrix.Norms.L2Operator
@@ -622,4 +622,4 @@ theorem uniform_average_mixing_of_moments {k : ℕ} (t w : Fin k → ℝ)
       exact sum_target hN u v
 
 end
-end A60
+end A60.PathWalk
