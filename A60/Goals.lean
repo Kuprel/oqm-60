@@ -165,8 +165,8 @@ theorem even_suffices (hN : N%2 = 1) (h : Even N hN) : UniformLaw N := by
 
 def Valid (N : ℕ) : Prop := if h : N%2 = 1 then Even N h else Odd N
 
-/-- This is a conditional reduction. The unproved part of existence is
-    to establish Valid N for every admissible path size. -/
+/-- This is a conditional reduction. `A60.arithmetic` in Existence.lean
+    proves Valid N for every admissible path size. -/
 theorem uniform_of_valid (h : Valid N) : UniformLaw N := by
   unfold Valid at h
   split at h
@@ -181,8 +181,8 @@ namespace A60
 def Admissible (q : ℕ) : Prop :=
   3 ≤ q ∧ ¬(6 ∣ q ∧ 12 ≤ q) ∧ ¬15 ∣ q ∧ ¬21 ∣ q
 
-/-- Outstanding arithmetic assertion. This declaration is a proposition,
-    not an assumed axiom or an unconditional theorem. -/
+/-- The arithmetic step of the existence proof, stated as a proposition.
+    It is proved as `A60.arithmetic` in Existence.lean. -/
 def ArithmeticGoal : Prop :=
   ∀ N : ℕ, Admissible (N+1) → Checks.Valid N
 
